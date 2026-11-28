@@ -1,4 +1,4 @@
-const CACHE = 'daily-planner-v1';
+const CACHE = 'daily-planner-v2';
 const ASSETS = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', e => {
