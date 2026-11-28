@@ -1,0 +1,1264 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f6fa" id="metaThemeColor">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Daily Planner — Quản lý công việc</title>
+<style>
+:root{
+  --bg:#f5f6fa;--panel:#fff;--panel2:#fafafe;--ink:#202437;--muted:#788096;--line:#e9ebf2;
+  --purple:#6857e8;--purple2:#eeeaff;--green:#1b9a72;--red:#dc5b68;--amber:#d38b26;
+  --shadow:0 8px 30px rgba(34,38,65,.06);--radius:18px;--input:#fff;--pillbg:#f1f2f6
+}
+:root[data-theme="dark"]{
+  --bg:#11131d;--panel:#1a1d2b;--panel2:#212538;--ink:#eef0f8;--muted:#9aa2ba;--line:#2b3045;
+  --purple:#8374ff;--purple2:#282352;--green:#27b587;--red:#e46f7b;--amber:#e29e3b;
+  --shadow:0 10px 30px rgba(0,0,0,.35);--input:#141724;--pillbg:#272b3f
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;transition:background .2s,color .2s}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0}
+code{background:var(--pillbg);padding:2px 6px;border-radius:6px;font-size:12px}
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.sidebar{background:var(--panel);border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;padding:0 8px;font-size:18px;font-weight:800}
+.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#7967f3,#4b40c8);display:grid;place-items:center;color:#fff;font-size:20px;flex:none}
+.navlabel{font-size:10px;font-weight:800;color:var(--muted);letter-spacing:1.3px;padding:0 12px;margin:3px 0 8px}
+.nav{display:grid;gap:5px}
+.nav button{background:transparent;color:var(--muted);text-align:left;padding:11px 12px;border-radius:11px;display:flex;gap:11px;align-items:center;font-weight:600;justify-content:space-between}
+.nav button .navleft{display:flex;gap:11px;align-items:center}
+.nav button.active,.nav button:hover{background:var(--purple2);color:var(--purple)}
+.nav .ico{width:20px;text-align:center;font-size:16px}
+.navbadge{font-size:11px;padding:2px 7px;border-radius:99px;background:var(--purple);color:#fff;font-weight:700}
+.sidebottom{margin-top:auto;background:var(--purple2);border:1px solid var(--line);border-radius:15px;padding:14px;color:var(--ink);font-size:12px;line-height:1.5}
+.main{padding:26px 32px 45px;max-width:1500px;width:100%;margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.eyebrow{font-size:12px;color:var(--muted);font-weight:600}
+.heading{font-size:27px;letter-spacing:-.7px;margin:4px 0 0;font-weight:800}
+.topactions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.btn{padding:10px 14px;border-radius:11px;font-weight:700;background:var(--panel);color:var(--ink);border:1px solid var(--line);display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--purple)}
+.btn.primary{background:var(--purple);color:#fff;border-color:var(--purple);box-shadow:0 5px 14px rgba(104,87,232,.25)}
+.btn.small{padding:7px 10px;font-size:12px}
+.iconbtn{width:38px;height:38px;border-radius:11px;background:var(--panel);border:1px solid var(--line);color:var(--ink);display:grid;place-items:center}
+.gridstats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:20px}
+.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.stat{padding:17px 19px}
+.stathead{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:650}
+.statnum{font-size:28px;font-weight:800;margin:8px 0 3px;letter-spacing:-1px}
+.statfoot{font-size:11px;color:var(--muted)}
+.staticon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--purple2);color:var(--purple);font-size:17px}
+.progress{height:7px;background:var(--pillbg);border-radius:8px;margin-top:12px;overflow:hidden}
+.progress span{height:100%;display:block;background:var(--purple);border-radius:8px;transition:width .25s}
+.content{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.95fr);gap:18px}
+.panel{padding:20px;margin-bottom:18px}
+.panelhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.paneltitle{font-size:16px;font-weight:800}
+.sub{font-size:12px;color:var(--muted)}
+.tasklist{display:grid;gap:9px}
+.task{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--panel);transition:border-color .15s,opacity .15s,transform .15s}
+.task:hover{border-color:var(--purple)}
+.task.dragging{opacity:.45;transform:scale(.99)}
+.task.drag-over{border:2px dashed var(--purple);background:var(--purple2)}
+.draghandle{cursor:grab;color:var(--muted);padding:2px 3px;user-select:none;font-size:15px;line-height:1.2}
+.draghandle:active{cursor:grabbing}
+.check{appearance:none;width:19px;height:19px;border:1.7px solid var(--muted);border-radius:6px;margin:2px 0 0;flex:none;cursor:pointer;background:transparent}
+.check:checked{background:var(--green);border-color:var(--green)}
+.check:checked:after{content:"✓";color:#fff;display:block;text-align:center;font-size:13px;font-weight:800;line-height:17px}
+.taskbody{min-width:0;flex:1}
+.taskname{font-weight:700;overflow-wrap:anywhere}
+.task.done .taskname{text-decoration:line-through;color:var(--muted)}
+.taskmeta{display:flex;gap:7px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:6px;align-items:center}
+.pill{padding:3px 8px;border-radius:20px;font-size:10px;font-weight:800;background:var(--pillbg);color:var(--muted)}
+.pill.high{background:rgba(220,91,104,.15);color:var(--red)}
+.pill.medium{background:rgba(211,139,38,.16);color:var(--amber)}
+.pill.low{background:rgba(27,154,114,.15);color:var(--green)}
+.pill.overdue{background:rgba(220,91,104,.18);color:var(--red)}
+.pill.btnpill{cursor:pointer;border:1px solid transparent}
+.pill.btnpill:hover{border-color:var(--purple)}
+.taskactions{display:flex;gap:4px;opacity:.75}
+.taskactions button{background:transparent;color:var(--muted);padding:4px 6px;border-radius:7px}
+.taskactions button:hover{background:var(--pillbg);color:var(--ink)}
+.empty{text-align:center;padding:28px 12px;color:var(--muted)}
+.empty b{display:block;color:var(--ink);margin:8px}
+.timeline{display:grid;gap:0}
+.slot{display:grid;grid-template-columns:72px 1fr;min-height:56px;border-top:1px solid var(--line)}
+.slot:first-child{border-top:0}
+.slot time{padding:12px 8px 0 0;color:var(--muted);font-size:11px;font-weight:700}
+.slotcontent{padding:8px 0 8px 12px;border-left:1px solid var(--line)}
+.event{background:var(--purple2);border-left:3px solid var(--purple);border-radius:8px;padding:8px 10px;margin-bottom:5px}
+.event strong{display:block;font-size:12px}
+.event small{color:var(--muted);font-size:10px}
+.calendar-head{display:flex;align-items:center;gap:10px}
+.calendar-head strong{min-width:130px;text-align:center}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.caldayname{text-align:center;color:var(--muted);font-size:10px;font-weight:800;padding:7px 0}
+.calday{min-height:64px;border-radius:10px;background:var(--panel2);border:1px solid transparent;padding:7px;text-align:left;color:var(--ink);position:relative}
+.calday:hover{border-color:var(--purple)}
+.calday.muted{opacity:.35}
+.calday.today{background:var(--purple2);color:var(--purple);font-weight:800}
+.calday.selected{border:1px solid var(--purple);box-shadow:0 0 0 2px var(--purple2)}
+.calday .dots{display:flex;gap:3px;margin-top:7px}
+.calday .dots i{width:5px;height:5px;border-radius:50%;background:var(--purple)}
+.field{display:grid;gap:6px;margin-bottom:13px}
+.field label{font-size:12px;font-weight:750;color:var(--muted)}
+.field input,.field textarea,.field select,.search,.toolbar select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 11px;background:var(--input);color:var(--ink);outline:none}
+.toolbar select{width:auto}
+.field input:focus,.field textarea:focus,.field select:focus,.search:focus{border-color:var(--purple);box-shadow:0 0 0 3px var(--purple2)}
+.field textarea{min-height:85px;resize:vertical}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modalback{position:fixed;inset:0;background:rgba(15,18,32,.6);display:none;align-items:center;justify-content:center;padding:18px;z-index:30;backdrop-filter:blur(2px)}
+.modalback.show{display:flex}
+.modal{background:var(--panel);width:min(590px,100%);max-height:92vh;overflow:auto;border-radius:20px;padding:23px;box-shadow:0 25px 70px rgba(0,0,0,.35);border:1px solid var(--line)}
+.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.modalhead h2{font-size:19px;margin:0}
+.close{background:var(--pillbg);color:var(--ink);border-radius:9px;width:32px;height:32px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}
+.toolbar .search{flex:1;min-width:160px}
+.note{padding:14px;border:1px solid var(--line);border-radius:13px;margin-bottom:9px;background:var(--panel2)}
+.note h3{font-size:14px;margin:0 0 5px}
+.note p{margin:0;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}
+.notefoot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;color:var(--muted);font-size:11px;gap:8px;flex-wrap:wrap}
+.settingsbox{padding:15px;border:1px solid var(--line);border-radius:13px;margin-bottom:12px;background:var(--panel2)}
+.settingsbox h3{font-size:14px;margin:0 0 7px}
+.toast{position:fixed;bottom:22px;right:22px;background:#252940;color:#fff;padding:12px 17px;border-radius:12px;box-shadow:var(--shadow);z-index:50;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;max-width:340px}
+.toast.show{opacity:1;transform:translateY(0)}
+.section{display:none}.section.active{display:block}
+.syncstatus{font-size:12px;color:var(--muted);margin-top:8px;display:block}
+.weekchart{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:135px;padding-top:14px}
+.weekcol{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%}
+.weekbarwrap{width:100%;max-width:36px;flex:1;background:var(--pillbg);border-radius:10px;display:flex;align-items:flex-end;overflow:hidden;position:relative}
+.weekbar{width:100%;background:linear-gradient(180deg,#8b7dff,var(--purple));border-radius:10px;transition:height .3s}
+.weeklbl{font-size:11px;color:var(--muted);font-weight:700}
+.weeknum{font-size:10px;color:var(--muted)}
+.pomowrap{max-width:620px;margin:auto;text-align:center}
+.pomomodes{display:inline-flex;gap:6px;background:var(--pillbg);padding:5px;border-radius:13px;margin-bottom:20px;flex-wrap:wrap;justify-content:center}
+.pomomodes button{padding:8px 14px;border-radius:9px;background:transparent;color:var(--muted);font-weight:700}
+.pomomodes button.active{background:var(--panel);color:var(--purple);box-shadow:var(--shadow)}
+.pomotime{font-size:74px;font-weight:800;letter-spacing:-3px;line-height:1;margin:10px 0 18px;font-variant-numeric:tabular-nums}
+.pomobtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.rowgap{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.switchrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0}
+.banner{padding:11px 14px;border-radius:12px;background:rgba(211,139,38,.14);border:1px solid rgba(211,139,38,.35);color:var(--amber);font-size:12px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.hidden{display:none!important}
+
+@media(max-width:920px){
+  .app{grid-template-columns:1fr}
+  .sidebar{position:sticky;top:0;z-index:15;padding:10px 13px;border-right:0;border-bottom:1px solid var(--line);flex-direction:row;align-items:center;gap:12px}
+  .brand{font-size:0;padding:0}.logo{width:35px;height:35px}
+  .navlabel,.sidebottom{display:none}
+  .nav{display:flex;overflow:auto;gap:4px;flex:1}
+  .nav button{white-space:nowrap;padding:8px 10px}
+  .main{padding:20px 16px}
+  .content{grid-template-columns:1fr}
+  .gridstats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:540px){
+  .heading{font-size:22px}
+  .gridstats{gap:9px}.stat{padding:13px}.statnum{font-size:24px}
+  .panel{padding:15px}
+  .calday{min-height:48px;padding:5px;font-size:11px}
+  .formgrid{grid-template-columns:1fr}
+  .taskactions{opacity:1}
+  .pomotime{font-size:56px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">✓</div>Daily Planner</div>
+ <div style="flex:1;min-width:0">
+  <div class="navlabel">WORKSPACE</div>
+  <nav class="nav">
+   <button class="active" data-page="dashboard"><span class="navleft"><span class="ico">▦</span>Tổng quan</span></button>
+   <button data-page="tasks"><span class="navleft"><span class="ico">☑</span>Công việc</span></button>
+   <button data-page="calendar"><span class="navleft"><span class="ico">◫</span>Lịch</span></button>
+   <button data-page="notes"><span class="navleft"><span class="ico">✎</span>Ghi chú</span></button>
+   <button data-page="pomodoro"><span class="navleft"><span class="ico">⏱</span>Tập trung</span><span class="navbadge hidden" id="pomoNavBadge">25:00</span></button>
+  </nav>
+  <div class="navlabel" style="margin-top:22px">CÁ NHÂN</div>
+  <nav class="nav">
+   <button data-page="settings"><span class="navleft"><span class="ico">⚙</span>Cài đặt & sao lưu</span></button>
+  </nav>
+ </div>
+ <div class="sidebottom">✦ <b>Nhắc mình mỗi ngày</b><br>Việc nhỏ hoàn thành đều đặn tạo nên kết quả lớn.</div>
+</aside>
+
+<main class="main">
+ <header class="topbar">
+  <div><div class="eyebrow" id="dateLabel"></div><h1 class="heading" id="pageTitle">Chào ngày mới! 👋</h1></div>
+  <div class="topactions">
+   <button class="iconbtn" id="themeToggle" title="Chuyển chế độ Sáng / Tối">☾</button>
+   <button class="btn" id="todayBtn">Hôm nay</button>
+   <button class="btn primary" id="addTaskBtn">＋ Thêm công việc</button>
+  </div>
+ </header>
+
+ <div class="banner hidden" id="backupBanner">
+  <span id="backupBannerText">Đã hơn 7 ngày bạn chưa xuất bản sao JSON dự phòng.</span>
+  <button class="btn small" onclick="goto('settings')">Sao lưu ngay →</button>
+ </div>
+
+ <section id="dashboard" class="section active">
+  <div class="gridstats">
+   <div class="stat"><div class="stathead">Tổng công việc <span class="staticon">☷</span></div><div class="statnum" id="totalCount">0</div><div class="statfoot">Nhiệm vụ hôm nay</div></div>
+   <div class="stat"><div class="stathead">Đã hoàn thành <span class="staticon" style="background:rgba(27,154,114,.15);color:var(--green)">✓</span></div><div class="statnum" id="doneCount">0</div><div class="statfoot">Tiến độ hôm nay</div></div>
+   <div class="stat"><div class="stathead">Còn phải làm <span class="staticon" style="background:rgba(211,139,38,.16);color:var(--amber)">◷</span></div><div class="statnum" id="todoCount">0</div><div class="statfoot">Đừng quên nhé!</div></div>
+   <div class="stat"><div class="stathead">Quá hạn <span class="staticon" style="background:rgba(220,91,104,.16);color:var(--red)">!</span></div><div class="statnum" id="overdueCount">0</div><div class="statfoot">Cần xem lại</div></div>
+  </div>
+
+  <div class="panel">
+   <div class="panelhead"><div><div class="paneltitle">Tiến độ hôm nay</div><div class="sub" id="progressText">0% công việc đã hoàn thành</div></div><strong id="progressPct">0%</strong></div>
+   <div class="progress"><span id="progressBar" style="width:0%"></span></div>
+  </div>
+
+  <div class="content">
+   <div>
+    <div class="panel">
+     <div class="panelhead"><div><div class="paneltitle">Việc cần làm hôm nay</div><div class="sub">Kéo biểu tượng ⋮⋮ để sắp xếp thứ tự ưu tiên</div></div><button class="btn small" data-goto="tasks">Xem tất cả →</button></div>
+     <div id="todayTasks" class="tasklist" data-scope="today"></div>
+    </div>
+    <div class="panel">
+     <div class="panelhead"><div><div class="paneltitle">Thời gian biểu</div><div class="sub">Lịch trình theo khung giờ hôm nay</div></div>
+      <div class="rowgap"><button class="btn small" id="timeline24Toggle">24h</button><button class="btn small" data-goto="calendar">Mở lịch</button></div>
+     </div>
+     <div id="todayTimeline" class="timeline"></div>
+    </div>
+   </div>
+
+   <div>
+    <div class="panel">
+     <div class="panelhead"><div><div class="paneltitle">Thống kê 7 ngày qua</div><div class="sub" id="weeklySummary">Hiệu suất tuần</div></div></div>
+     <div class="weekchart" id="weeklyStats"></div>
+    </div>
+    <div class="panel"><div class="panelhead"><div class="paneltitle">Sắp đến hạn</div><span class="sub">7 ngày tới</span></div><div id="upcomingTasks" class="tasklist"></div></div>
+    <div class="panel"><div class="panelhead"><div class="paneltitle">Ghi chú gần đây</div><button class="btn small" data-goto="notes">Tất cả</button></div><div id="recentNotes"></div></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="tasks" class="section">
+  <div class="panel">
+   <div class="panelhead"><div><div class="paneltitle">Danh sách công việc</div><div class="sub">Tạo, kéo thả sắp xếp và theo dõi nhiệm vụ</div></div>
+    <div class="rowgap"><button class="btn" id="exportIcsBtn">📅 Xuất lịch .ics</button><button class="btn primary" onclick="openTask()">＋ Thêm việc</button></div>
+   </div>
+   <div class="toolbar">
+    <input class="search" id="taskSearch" placeholder="⌕  Tìm công việc...">
+    <select id="taskStatus"><option value="all">Tất cả trạng thái</option><option value="todo">Chưa làm</option><option value="doing">Đang làm</option><option value="done">Hoàn thành</option></select>
+    <select id="taskPriority"><option value="all">Mọi mức ưu tiên</option><option value="high">Ưu tiên cao</option><option value="medium">Trung bình</option><option value="low">Thấp</option></select>
+    <select id="taskSort"><option value="time">Sắp xếp: Ngày & giờ</option><option value="manual">Sắp xếp: Thủ công (kéo thả)</option><option value="priority">Sắp xếp: Mức ưu tiên</option></select>
+   </div>
+   <div id="allTasks" class="tasklist" data-scope="all"></div>
+  </div>
+ </section>
+
+ <section id="calendar" class="section">
+  <div class="panel">
+   <div class="panelhead"><div><div class="paneltitle">Lịch công việc</div><div class="sub">Chọn một ngày để xem hoặc thêm nhiệm vụ</div></div>
+    <div class="calendar-head"><button class="iconbtn" id="prevMonth">‹</button><strong id="monthLabel"></strong><button class="iconbtn" id="nextMonth">›</button></div>
+   </div>
+   <div class="calgrid" id="calendarGrid"></div>
+  </div>
+  <div class="panel">
+   <div class="panelhead"><div><div class="paneltitle" id="selectedDateTitle">Công việc đã chọn</div><div class="sub">Các nhiệm vụ trong ngày (kéo thả để đổi thứ tự)</div></div><button class="btn primary small" id="addForDate">＋ Thêm việc</button></div>
+   <div id="selectedDayTasks" class="tasklist" data-scope="cal"></div>
+  </div>
+ </section>
+
+ <section id="notes" class="section">
+  <div class="panel">
+   <div class="panelhead"><div><div class="paneltitle">Sổ ghi chú</div><div class="sub">Lưu ý tưởng, thông tin và điều cần nhớ</div></div><button class="btn primary" onclick="openNote()">＋ Tạo ghi chú</button></div>
+   <div class="toolbar">
+    <input class="search" id="noteSearch" placeholder="⌕  Tìm ghi chú...">
+    <select id="noteCatFilter"><option value="all">Mọi phân loại</option><option>Cá nhân</option><option>Công việc</option><option>Ý tưởng</option><option>Học tập</option><option>Khác</option></select>
+   </div>
+   <div id="notesList"></div>
+  </div>
+ </section>
+
+ <section id="pomodoro" class="section">
+  <div class="panel pomowrap">
+   <div class="paneltitle">Bộ đếm tập trung (Pomodoro)</div>
+   <p class="sub" style="margin-bottom:16px">Chia phiên làm việc sâu để hoàn thành công việc hiệu quả hơn</p>
+   <div class="pomomodes">
+    <button class="active" data-pomo="work">Tập trung</button>
+    <button data-pomo="short">Nghỉ ngắn</button>
+    <button data-pomo="long">Nghỉ dài</button>
+   </div>
+   <div class="sub" id="pomoModeLabel">Phiên tập trung</div>
+   <div class="pomotime" id="pomoDisplay">25:00</div>
+   <div class="field" style="max-width:360px;margin:0 auto 14px;text-align:left">
+    <label>Đang tập trung cho công việc</label>
+    <select id="pomoTaskSelect"><option value="">— Chọn công việc (tùy chọn) —</option></select>
+   </div>
+   <div class="pomobtns">
+    <button class="btn primary" id="pomoStartBtn">▶ Bắt đầu</button>
+    <button class="btn" id="pomoResetBtn">↺ Đặt lại</button>
+    <button class="btn" id="pomoPlusBtn">+5 phút</button>
+   </div>
+   <div class="formgrid" style="max-width:420px;margin:18px auto 12px;text-align:left">
+    <div class="field"><label>Tập trung (phút)</label><input type="number" id="pomoWorkMin" min="1" max="120" value="25"></div>
+    <div class="field"><label>Nghỉ ngắn (phút)</label><input type="number" id="pomoShortMin" min="1" max="60" value="5"></div>
+    <div class="field"><label>Nghỉ dài (phút)</label><input type="number" id="pomoLongMin" min="1" max="60" value="15"></div>
+    <div class="field"><label>Hôm nay đã hoàn thành</label><div style="padding:10px 0;font-weight:800"><span id="pomoCountToday">0</span> phiên · <span id="pomoMinToday">0</span> phút</div></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="settings" class="section">
+  <div class="panel">
+   <div class="paneltitle">Thông báo & Nhắc nhở</div>
+   <p class="sub">Thông báo web hoạt động khi trang mở; bổ sung chuông âm thanh, nhắc bù khi mở lại máy và xuất lịch `.ics` để nhắc ở mức hệ thống.</p>
+   <div class="settingsbox">
+    <h3>🔔 Thông báo trên trình duyệt</h3>
+    <p class="sub">Cho phép hiển thị thông báo hệ thống khi đến giờ hoặc khi vừa mở lại tab sau lúc máy ngủ.</p>
+    <button class="btn primary" id="notifyPermission">Bật thông báo trình duyệt</button>
+    <span id="notifyState" class="syncstatus"></span>
+   </div>
+   <div class="settingsbox">
+    <h3>⏰ Thời gian nhắc & Âm thanh</h3>
+    <div class="formgrid" style="max-width:460px">
+     <div class="field"><label>Nhắc trước khi đến giờ</label>
+      <select id="reminderLead"><option value="0">Đúng giờ</option><option value="5">5 phút</option><option value="10">10 phút</option><option value="15">15 phút</option><option value="30">30 phút</option><option value="60">1 giờ</option></select>
+     </div>
+     <div class="field"><label>Chuông âm thanh nhẹ</label>
+      <select id="reminderSound"><option value="on">Bật chuông</option><option value="off">Tắt tiếng</option></select>
+     </div>
+    </div>
+    <div class="rowgap">
+     <button class="btn" id="saveReminder">Lưu cài đặt</button>
+     <button class="btn" id="testSoundBtn">♪ Thử chuông</button>
+     <button class="btn" onclick="exportICS()">📅 Xuất lịch (.ics) cho Google/Apple Calendar</button>
+    </div>
+   </div>
+  </div>
+
+  <div class="panel">
+   <div class="paneltitle">💾 Dữ liệu, PWA & Sao lưu</div>
+   <div class="settingsbox">
+    <h3>Sao lưu trên máy tính</h3>
+    <p class="sub" id="backupStatus">Chưa có lịch sử xuất bản sao.</p>
+    <div class="rowgap">
+     <button class="btn primary" id="exportBtn">↓ Xuất bản sao JSON</button>
+     <label class="btn" for="importFile">↑ Nhập bản sao</label><input id="importFile" type="file" accept="application/json,.json" hidden>
+    </div>
+   </div>
+   <div class="settingsbox">
+    <h3>📱 Cài đặt ứng dụng Offline (PWA)</h3>
+    <p class="sub" id="pwaStatus">Đang kiểm tra trạng thái PWA...</p>
+   </div>
+   <div class="settingsbox">
+    <h3>☁️ Đồng bộ trực tuyến Supabase (có tự động đồng bộ)</h3>
+    <p class="sub">Tạo bảng <code>planner_backup</code> (<code>id text primary key</code>, <code>payload jsonb</code>, <code>updated_at timestamptz</code>) và bật RLS. Nhập URL, Publishable/Anon Key và một Sync ID dài khó đoán.</p>
+    <div class="field"><label>Supabase Project URL</label><input id="supabaseUrl" placeholder="https://xxxx.supabase.co"></div>
+    <div class="field"><label>Supabase Publishable / Anon Key (không dùng secret/service_role)</label><input id="supabaseKey" placeholder="sb_publishable_... hoặc eyJ..."></div>
+    <div class="field"><label>ID đồng bộ (giống nhau trên các thiết bị)</label>
+     <div class="rowgap"><input id="syncId" style="flex:1" placeholder="ví dụ: planner-8f3k9a2m..."><button type="button" class="btn" id="genSyncId">🎲 Tạo ID mạnh</button></div>
+    </div>
+    <div class="switchrow" style="max-width:420px;margin-bottom:8px">
+     <span><b>Tự động đồng bộ (Auto-sync)</b><br><span class="sub">Tự đẩy khi sửa & tự kiểm tra bản mới hơn khi mở trang</span></span>
+     <input type="checkbox" id="autoSyncToggle" class="check" style="width:22px;height:22px">
+    </div>
+    <div class="rowgap">
+     <button class="btn" id="saveCloud">Lưu cấu hình</button>
+     <button class="btn primary" id="syncCloud">↑ Đồng bộ lên cloud</button>
+     <button class="btn" id="pullCloud">↓ Tải từ cloud</button>
+    </div>
+    <div id="cloudStatus" class="syncstatus">Chưa cấu hình đồng bộ trực tuyến.</div>
+   </div>
+   <div class="settingsbox">
+    <h3>⚠️ Xóa dữ liệu</h3>
+    <p class="sub">Xóa toàn bộ dữ liệu lưu trên trình duyệt hiện tại. Hãy xuất bản sao trước.</p>
+    <button class="btn" style="color:var(--red)" id="clearData">Xóa toàn bộ dữ liệu</button>
+   </div>
+  </div>
+ </section>
+
+ <footer class="sub" style="text-align:center;padding:12px">Daily Planner · Dữ liệu lưu cục bộ an toàn <span id="saveStatus">· Đã lưu</span></footer>
+</main>
+</div>
+
+<div class="modalback" id="taskModal">
+ <div class="modal">
+  <div class="modalhead"><h2 id="taskModalTitle">Thêm công việc</h2><button class="close" type="button" onclick="closeModal('taskModal')">✕</button></div>
+  <form id="taskForm">
+   <input type="hidden" id="taskId">
+   <div class="field"><label>Tên công việc *</label><input id="taskName" required maxlength="150" placeholder="Ví dụ: Gửi báo cáo tuần"></div>
+   <div class="field"><label>Mô tả / ghi chú</label><textarea id="taskDesc" placeholder="Chi tiết công việc..."></textarea></div>
+   <div class="formgrid">
+    <div class="field"><label>Ngày thực hiện *</label><input type="date" id="taskDate" required></div>
+    <div class="field"><label>Mức độ ưu tiên</label><select id="taskPrio"><option value="high">Cao</option><option value="medium" selected>Trung bình</option><option value="low">Thấp</option></select></div>
+    <div class="field"><label>Bắt đầu</label><input type="time" id="taskStart"></div>
+    <div class="field"><label>Kết thúc</label><input type="time" id="taskEnd"></div>
+    <div class="field"><label>Trạng thái</label><select id="taskState"><option value="todo">Chưa làm</option><option value="doing">Đang làm</option><option value="done">Hoàn thành</option></select></div>
+    <div class="field"><label>Lặp lại</label><select id="taskRepeat"><option value="none">Không lặp</option><option value="daily">Hàng ngày</option><option value="weekly">Hàng tuần</option><option value="monthly">Hàng tháng</option></select></div>
+   </div>
+   <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px">
+    <button type="button" class="btn" onclick="closeModal('taskModal')">Hủy</button>
+    <button class="btn primary" type="submit">Lưu công việc</button>
+   </div>
+  </form>
+ </div>
+</div>
+
+<div class="modalback" id="noteModal">
+ <div class="modal">
+  <div class="modalhead"><h2 id="noteModalTitle">Tạo ghi chú</h2><button class="close" type="button" onclick="closeModal('noteModal')">✕</button></div>
+  <form id="noteForm">
+   <input type="hidden" id="noteId">
+   <div class="field"><label>Tiêu đề *</label><input id="noteTitle" required maxlength="120" placeholder="Tên ghi chú"></div>
+   <div class="field"><label>Nội dung</label><textarea id="noteBody" style="min-height:180px" placeholder="Viết điều bạn muốn ghi nhớ..."></textarea></div>
+   <div class="field"><label>Phân loại</label><select id="noteCategory"><option>Cá nhân</option><option>Công việc</option><option>Ý tưởng</option><option>Học tập</option><option>Khác</option></select></div>
+   <div style="display:flex;justify-content:flex-end;gap:8px">
+    <button type="button" class="btn" onclick="closeModal('noteModal')">Hủy</button>
+    <button class="btn primary" type="submit">Lưu ghi chú</button>
+   </div>
+  </form>
+ </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const STORAGE_KEY = 'dailyPlannerData';
+const CLOUD_KEY = 'dailyPlannerCloud';
+const REMIND_KEY = 'dailyPlannerReminded';
+const PENDING_KEY = 'dailyPlannerPendingSync';
+
+const fmtLocalISO = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const today = () => fmtLocalISO(new Date());
+const addDays = (s, n) => { const [y,m,d] = s.split('-').map(Number); return fmtLocalISO(new Date(y, m-1, d+n, 12, 0, 0)); };
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+const safeParse = (raw, fallback) => { try { const v = JSON.parse(raw); return v ?? fallback; } catch { return fallback; } };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtDate = s => { if(!s) return ''; const [y,m,d] = s.split('-').map(Number); return new Date(y,m-1,d).toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'}); };
+
+function normalizeData(raw){
+  const obj = (raw && typeof raw === 'object') ? raw : {};
+  const defSettings = { lead:10, theme:'light', sound:'on', show24h:false, autoSync:false, pomoWork:25, pomoShort:5, pomoLong:15, lastBackupAt:0 };
+  return {
+    tasks: Array.isArray(obj.tasks) ? obj.tasks : [],
+    notes: Array.isArray(obj.notes) ? obj.notes : [],
+    pomodoroLog: (obj.pomodoroLog && typeof obj.pomodoroLog === 'object') ? obj.pomodoroLog : {},
+    updatedAt: Number(obj.updatedAt) || 0,
+    settings: { ...defSettings, ...(obj.settings && typeof obj.settings === 'object' ? obj.settings : {}) }
+  };
+}
+
+let data = normalizeData(safeParse(localStorage.getItem(STORAGE_KEY), {}));
+let selectedDate = today();
+let calendarDate = new Date();
+let activePage = 'dashboard';
+let lastKnownDate = today();
+let dragTaskId = null;
+let autoSyncTimer = null;
+
+function ensureOrders(){
+  let dirty = false;
+  const used = new Set();
+  data.tasks.forEach((t, i) => {
+    if (typeof t.order !== 'number' || !Number.isFinite(t.order) || used.has(t.order)) {
+      let cand = (i + 1) * 1000;
+      while (used.has(cand)) cand += 10;
+      t.order = cand;
+      dirty = true;
+    }
+    used.add(t.order);
+  });
+  return dirty;
+}
+ensureOrders();
+
+function loadReminded(){
+  const obj = safeParse(localStorage.getItem(REMIND_KEY), {});
+  return new Set(Array.isArray(obj[today()]) ? obj[today()] : []);
+}
+function saveReminded(set){
+  localStorage.setItem(REMIND_KEY, JSON.stringify({ [today()]: [...set] }));
+}
+let reminded = loadReminded();
+
+const toast = m => {
+  const t = $('toast');
+  t.textContent = m;
+  t.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove('show'), 2800);
+};
+
+function applyTheme(){
+  const dark = data.settings.theme === 'dark';
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  $('themeToggle').textContent = dark ? '☀' : '☾';
+  $('metaThemeColor').setAttribute('content', dark ? '#11131d' : '#f5f6fa');
+}
+applyTheme();
+
+function save(opts = { sync:true }){
+  data.updatedAt = Date.now();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  $('saveStatus').textContent = '· Đã lưu lúc ' + new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
+  renderAll();
+  if (opts.sync) scheduleAutoSync();
+}
+
+const prioLabel = { high:'Ưu tiên cao', medium:'Trung bình', low:'Thấp' };
+const prioRank = { high:0, medium:1, low:2 };
+const stateLabel = { todo:'Chưa làm', doing:'Đang làm', done:'Hoàn thành' };
+const nextStateMap = { todo:'doing', doing:'done', done:'todo' };
+
+function sortManual(a,b){ return (a.order ?? 0) - (b.order ?? 0); }
+function sortChrono(a,b){ return (a.date||'').localeCompare(b.date||'') || (a.start||'99:99').localeCompare(b.start||'99:99') || sortManual(a,b); }
+function isOverdue(t){
+  const nowHM = new Date().toTimeString().slice(0,5);
+  return t.state !== 'done' && (t.date < today() || (t.date === today() && t.end && t.end < nowHM));
+}
+
+function taskHTML(t){
+  return `<div class="task ${t.state==='done'?'done':''}" draggable="true" data-id="${esc(t.id)}">
+    <span class="draghandle" title="Kéo để sắp xếp">⋮⋮</span>
+    <input class="check" type="checkbox" ${t.state==='done'?'checked':''} onchange="toggleTask('${esc(t.id)}',this.checked)" aria-label="Hoàn thành">
+    <div class="taskbody">
+      <div class="taskname">${esc(t.name)}</div>
+      <div class="taskmeta">
+        <span>◫ ${fmtDate(t.date)}</span>
+        ${t.start ? `<span>◷ ${esc(t.start)}${t.end?'–'+esc(t.end):''}</span>` : ''}
+        <span class="pill ${esc(t.priority)}">${prioLabel[t.priority]||'Trung bình'}</span>
+        <button type="button" class="pill btnpill ${t.state==='done'?'low':''}" title="Bấm để đổi trạng thái" onclick="cycleState('${esc(t.id)}')">${stateLabel[t.state]||'Chưa làm'}</button>
+        ${isOverdue(t) ? '<span class="pill overdue">Quá hạn</span>' : ''}
+      </div>
+      ${t.desc ? `<div class="sub" style="margin-top:6px;white-space:pre-wrap">${esc(t.desc)}</div>` : ''}
+    </div>
+    <div class="taskactions">
+      <button type="button" title="Tập trung Pomodoro" onclick="focusTaskPomo('${esc(t.id)}')">⏱</button>
+      <button type="button" title="Sửa" onclick="editTask('${esc(t.id)}')">✎</button>
+      <button type="button" title="Xóa" onclick="deleteTask('${esc(t.id)}')">×</button>
+    </div>
+  </div>`;
+}
+
+function attachDrag(container){
+  container.querySelectorAll('.task[draggable="true"]').forEach(el => {
+    el.addEventListener('dragstart', e => {
+      dragTaskId = el.dataset.id;
+      el.classList.add('dragging');
+      e.dataTransfer.effectAllowed = 'move';
+    });
+    el.addEventListener('dragend', () => {
+      el.classList.remove('dragging');
+      container.querySelectorAll('.drag-over').forEach(x => x.classList.remove('drag-over'));
+      dragTaskId = null;
+    });
+    el.addEventListener('dragover', e => {
+      e.preventDefault();
+      if (dragTaskId && el.dataset.id !== dragTaskId) el.classList.add('drag-over');
+    });
+    el.addEventListener('dragleave', () => el.classList.remove('drag-over'));
+    el.addEventListener('drop', e => {
+      e.preventDefault();
+      el.classList.remove('drag-over');
+      const targetId = el.dataset.id;
+      if (!dragTaskId || dragTaskId === targetId) return;
+      const ids = [...container.querySelectorAll('.task')].map(x => x.dataset.id);
+      const fromIdx = ids.indexOf(dragTaskId);
+      const toIdx = ids.indexOf(targetId);
+      if (fromIdx < 0 || toIdx < 0) return;
+
+      ensureOrders();
+      const viewTasks = ids.map(id => data.tasks.find(t => t.id === id)).filter(Boolean);
+      const sortedOrders = viewTasks.map(t => t.order).sort((a,b) => a - b);
+      const [moved] = viewTasks.splice(fromIdx, 1);
+      viewTasks.splice(toIdx, 0, moved);
+      viewTasks.forEach((t, idx) => { t.order = sortedOrders[idx]; });
+      if (container.dataset.scope === 'all') $('taskSort').value = 'manual';
+      save();
+      toast('Đã cập nhật thứ tự công việc');
+    });
+  });
+}
+
+function renderWeeklyStats(){
+  const days = [];
+  for (let i = 6; i >= 0; i--) {
+    const key = addDays(today(), -i);
+    const list = data.tasks.filter(t => t.date === key);
+    const done = list.filter(t => t.state === 'done').length;
+    const [y,m,d] = key.split('-').map(Number);
+    const lbl = new Date(y, m-1, d).toLocaleDateString('vi-VN', { weekday:'short' }).replace('Th ','T');
+    days.push({ key, lbl, total:list.length, done });
+  }
+  const maxTotal = Math.max(1, ...days.map(x => x.total));
+  const weekDone = days.reduce((s,x) => s + x.done, 0);
+  const weekTotal = days.reduce((s,x) => s + x.total, 0);
+
+  let streak = 0;
+  const todayHasDone = days[6].done > 0;
+  let cursor = todayHasDone ? today() : addDays(today(), -1);
+  for (let i = 0; i < 365; i++) {
+    const cDone = data.tasks.filter(t => t.date === cursor && t.state === 'done').length;
+    if (cDone > 0) { streak++; cursor = addDays(cursor, -1); } else break;
+  }
+
+  $('weeklySummary').textContent = `${weekDone}/${weekTotal} việc xong · Chuỗi ${streak} ngày 🔥`;
+  $('weeklyStats').innerHTML = days.map(x => {
+    const h = x.total ? Math.max(12, Math.round((x.done / maxTotal) * 100)) : 4;
+    const tip = `${fmtDate(x.key)}: ${x.done}/${x.total} hoàn thành`;
+    return `<div class="weekcol" title="${esc(tip)}">
+      <div class="weeknum">${x.done}/${x.total}</div>
+      <div class="weekbarwrap"><div class="weekbar" style="height:${x.done ? h : 0}%"></div></div>
+      <div class="weeklbl">${esc(x.lbl)}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderDashboard(){
+  const day = data.tasks.filter(t => t.date === today()).sort(sortManual);
+  const done = day.filter(t => t.state === 'done').length;
+  const over = data.tasks.filter(isOverdue).length;
+  const pct = day.length ? Math.round(done / day.length * 100) : 0;
+
+  $('totalCount').textContent = day.length;
+  $('doneCount').textContent = done;
+  $('todoCount').textContent = day.length - done;
+  $('overdueCount').textContent = over;
+  $('progressPct').textContent = pct + '%';
+  $('progressText').textContent = `${pct}% công việc đã hoàn thành (${done}/${day.length})`;
+  $('progressBar').style.width = pct + '%';
+
+  $('todayTasks').innerHTML = day.length ? day.map(taskHTML).join('') : '<div class="empty">☀️<b>Hôm nay chưa có công việc</b>Thêm nhiệm vụ để bắt đầu ngày mới nhé.</div>';
+  attachDrag($('todayTasks'));
+
+  const upcoming = data.tasks.filter(t => t.state !== 'done' && t.date > today() && t.date <= addDays(today(), 7)).sort(sortChrono).slice(0, 5);
+  $('upcomingTasks').innerHTML = upcoming.length ? upcoming.map(t => `<div style="padding:9px 0;border-bottom:1px solid var(--line)"><b>${esc(t.name)}</b><div class="sub" style="margin-top:4px">${fmtDate(t.date)} ${t.start?'· '+esc(t.start):''}</div></div>`).join('') : '<div class="empty">Không có việc sắp đến hạn 🎉</div>';
+
+  const notes = data.notes.slice().sort((a,b) => b.updated - a.updated).slice(0, 3);
+  $('recentNotes').innerHTML = notes.length ? notes.map(n => `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${esc(n.title)}</b><div class="sub">${esc(n.category)} · ${new Date(n.updated).toLocaleDateString('vi-VN')}</div></div>`).join('') : '<div class="empty">Chưa có ghi chú</div>';
+
+  renderTimeline(day);
+  renderWeeklyStats();
+}
+
+function renderTimeline(tasks){
+  const showAllHours = !!data.settings.show24h;
+  $('timeline24Toggle').textContent = showAllHours ? '06–22h' : '24h';
+  const taskHours = new Set(tasks.filter(t => t.start).map(t => Number(t.start.slice(0,2))));
+  const noTime = tasks.filter(t => !t.start);
+  const slots = [];
+  if (noTime.length) {
+    slots.push(`<div class="slot"><time>Chưa đặt</time><div class="slotcontent">${noTime.map(t => `<div class="event"><strong>${esc(t.name)}</strong><small>${stateLabel[t.state]||'Chưa làm'}</small></div>`).join('')}</div></div>`);
+  }
+  for (let h = 0; h <= 23; h++) {
+    if (!showAllHours && (h < 6 || h > 22) && !taskHours.has(h)) continue;
+    const hh = String(h).padStart(2,'0');
+    const arr = tasks.filter(t => t.start && t.start.slice(0,2) === hh).sort(sortChrono);
+    slots.push(`<div class="slot"><time>${hh}:00</time><div class="slotcontent">${arr.map(t => `<div class="event"><strong>${esc(t.name)}</strong><small>${esc(t.start)}${t.end?' – '+esc(t.end):''}</small></div>`).join('')}</div></div>`);
+  }
+  $('todayTimeline').innerHTML = slots.join('');
+}
+
+function renderTasks(){
+  const q = $('taskSearch').value.toLowerCase();
+  const st = $('taskStatus').value;
+  const pr = $('taskPriority').value;
+  const mode = $('taskSort').value;
+
+  const cmp = mode === 'manual' ? sortManual : mode === 'priority' ? (a,b) => (prioRank[a.priority]??1) - (prioRank[b.priority]??1) || sortChrono(a,b) : sortChrono;
+  const arr = data.tasks.slice().sort(cmp).filter(t =>
+    (t.name + ' ' + (t.desc||'')).toLowerCase().includes(q) &&
+    (st === 'all' || t.state === st) &&
+    (pr === 'all' || t.priority === pr)
+  );
+  $('allTasks').innerHTML = arr.length ? arr.map(taskHTML).join('') : '<div class="empty">📋<b>Không tìm thấy công việc</b>Hãy thêm nhiệm vụ mới hoặc đổi bộ lọc.</div>';
+  attachDrag($('allTasks'));
+}
+
+function renderCalendar(){
+  const y = calendarDate.getFullYear(), m = calendarDate.getMonth();
+  $('monthLabel').textContent = new Date(y, m, 1).toLocaleDateString('vi-VN', { month:'long', year:'numeric' });
+  const first = new Date(y, m, 1), offset = (first.getDay() + 6) % 7, start = new Date(y, m, 1 - offset);
+  let html = ['T2','T3','T4','T5','T6','T7','CN'].map(x => `<div class="caldayname">${x}</div>`).join('');
+  for (let i = 0; i < 42; i++) {
+    const d = new Date(start); d.setDate(start.getDate() + i);
+    const key = fmtLocalISO(d);
+    const count = data.tasks.filter(t => t.date === key).length;
+    html += `<button class="calday ${d.getMonth()!==m?'muted':''} ${key===today()?'today':''} ${key===selectedDate?'selected':''}" onclick="selectDate('${key}')">${d.getDate()}${count?`<span class="dots">${Array(Math.min(count,4)).fill('<i></i>').join('')}</span>`:''}</button>`;
+  }
+  $('calendarGrid').innerHTML = html;
+  $('selectedDateTitle').textContent = 'Công việc · ' + fmtDate(selectedDate);
+  const arr = data.tasks.filter(t => t.date === selectedDate).sort(sortManual);
+  $('selectedDayTasks').innerHTML = arr.length ? arr.map(taskHTML).join('') : '<div class="empty">Chưa có công việc trong ngày này</div>';
+  attachDrag($('selectedDayTasks'));
+}
+
+function renderNotes(){
+  const q = $('noteSearch').value.toLowerCase();
+  const cat = $('noteCatFilter').value;
+  const arr = data.notes.filter(n =>
+    (cat === 'all' || n.category === cat) &&
+    (n.title + ' ' + n.body + ' ' + n.category).toLowerCase().includes(q)
+  ).sort((a,b) => b.updated - a.updated);
+  $('notesList').innerHTML = arr.length ? arr.map(n => `<article class="note"><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p><div class="notefoot"><span>${esc(n.category)} · ${new Date(n.updated).toLocaleString('vi-VN')}</span><span><button class="btn small" onclick="editNote('${esc(n.id)}')">Sửa</button> <button class="btn small" onclick="deleteNote('${esc(n.id)}')">Xóa</button></span></div></article>`).join('') : '<div class="empty">✎<b>Chưa có ghi chú</b>Ghi lại những điều quan trọng để không quên.</div>';
+}
+
+function renderBackupBanner(){
+  const last = Number(data.settings.lastBackupAt || 0);
+  const daysSince = last ? Math.floor((Date.now() - last) / 86400000) : null;
+  if (last) {
+    $('backupStatus').textContent = `Lần sao lưu gần nhất: ${new Date(last).toLocaleString('vi-VN')} (${daysSince} ngày trước).`;
+  } else {
+    $('backupStatus').textContent = data.tasks.length || data.notes.length ? 'Bạn chưa xuất file JSON dự phòng nào.' : 'Chưa có lịch sử xuất bản sao.';
+  }
+  const needRemind = (data.tasks.length + data.notes.length > 0) && (!last || daysSince >= 7);
+  $('backupBanner').classList.toggle('hidden', !needRemind);
+  if (needRemind) {
+    $('backupBannerText').textContent = last ? `Đã ${daysSince} ngày bạn chưa xuất bản sao JSON dự phòng.` : 'Mẹo an toàn: Hãy xuất bản sao JSON định kỳ để tránh mất dữ liệu.';
+  }
+}
+
+function renderPomoUI(){
+  const sel = $('pomoTaskSelect');
+  const curVal = sel.value;
+  const candidates = data.tasks.filter(t => t.state !== 'done' && t.date >= today()).sort(sortChrono).slice(0, 25);
+  sel.innerHTML = '<option value="">— Chọn công việc (tùy chọn) —</option>' + candidates.map(t => `<option value="${esc(t.id)}">${esc(t.name)} (${fmtDate(t.date)})</option>`).join('');
+  if ([...sel.options].some(o => o.value === curVal)) sel.value = curVal;
+
+  const log = data.pomodoroLog[today()] || { count:0, minutes:0 };
+  $('pomoCountToday').textContent = log.count || 0;
+  $('pomoMinToday').textContent = log.minutes || 0;
+  $('pomoWorkMin').value = data.settings.pomoWork ?? 25;
+  $('pomoShortMin').value = data.settings.pomoShort ?? 5;
+  $('pomoLongMin').value = data.settings.pomoLong ?? 15;
+}
+
+function renderAll(){
+  $('dateLabel').textContent = new Date().toLocaleDateString('vi-VN', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+  renderDashboard();
+  renderTasks();
+  renderCalendar();
+  renderNotes();
+  renderBackupBanner();
+  renderPomoUI();
+}
+
+function goto(page){
+  activePage = page;
+  document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === page));
+  document.querySelectorAll('.nav button[data-page]').forEach(b => b.classList.toggle('active', b.dataset.page === page));
+  $('pageTitle').textContent = ({
+    dashboard:'Chào ngày mới! 👋',
+    tasks:'Quản lý công việc',
+    calendar:'Lịch của bạn',
+    notes:'Sổ ghi chú',
+    pomodoro:'Phiên tập trung',
+    settings:'Cài đặt & sao lưu'
+  })[page];
+}
+
+function openTask(date = today(), t = null){
+  $('taskForm').reset();
+  $('taskId').value = t?.id || '';
+  $('taskName').value = t?.name || '';
+  $('taskDesc').value = t?.desc || '';
+  $('taskDate').value = t?.date || date;
+  $('taskPrio').value = t?.priority || 'medium';
+  $('taskStart').value = t?.start || '';
+  $('taskEnd').value = t?.end || '';
+  $('taskState').value = t?.state || 'todo';
+  $('taskRepeat').value = t?.repeat || 'none';
+  $('taskModalTitle').textContent = t ? 'Chỉnh sửa công việc' : 'Thêm công việc';
+  $('taskModal').classList.add('show');
+  setTimeout(() => $('taskName').focus(), 40);
+}
+function closeModal(id){ $(id).classList.remove('show'); }
+function editTask(id){ const t = data.tasks.find(x => x.id === id); if (t) openTask(t.date, t); }
+function toggleTask(id, checked){ const t = data.tasks.find(x => x.id === id); if (!t) return; t.state = checked ? 'done' : 'todo'; save(); }
+function cycleState(id){ const t = data.tasks.find(x => x.id === id); if (!t) return; t.state = nextStateMap[t.state] || 'todo'; save(); }
+function deleteTask(id){ if (confirm('Bạn có chắc muốn xóa công việc này?')) { data.tasks = data.tasks.filter(t => t.id !== id); save(); toast('Đã xóa công việc'); } }
+function selectDate(d){ selectedDate = d; renderCalendar(); }
+
+['taskModal','noteModal'].forEach(id => {
+  $(id).addEventListener('click', e => { if (e.target === $(id)) closeModal(id); });
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeModal('taskModal'); closeModal('noteModal'); }
+});
+
+$('taskForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const id = $('taskId').value;
+  const old = data.tasks.find(t => t.id === id);
+  const maxOrder = data.tasks.reduce((m, x) => Math.max(m, x.order || 0), 0);
+  const t = {
+    id: id || uid(),
+    name: $('taskName').value.trim(),
+    desc: $('taskDesc').value,
+    date: $('taskDate').value,
+    priority: $('taskPrio').value,
+    start: $('taskStart').value,
+    end: $('taskEnd').value,
+    state: $('taskState').value,
+    repeat: $('taskRepeat').value,
+    order: old?.order ?? (maxOrder + 1000),
+    created: old?.created || Date.now()
+  };
+  if (t.end && t.start && t.end < t.start) { toast('Giờ kết thúc cần sau giờ bắt đầu'); return; }
+  if (old) Object.assign(old, t); else data.tasks.push(t);
+
+  if (!old && t.repeat !== 'none') {
+    const [y,m,d] = t.date.split('-').map(Number);
+    for (let i = 1; i <= 11; i++) {
+      const dt = new Date(y, m - 1, d, 12, 0, 0);
+      if (t.repeat === 'daily') dt.setDate(dt.getDate() + i);
+      if (t.repeat === 'weekly') dt.setDate(dt.getDate() + 7 * i);
+      if (t.repeat === 'monthly') dt.setMonth(dt.getMonth() + i);
+      data.tasks.push({ ...t, id:uid(), date:fmtLocalISO(dt), state:'todo', order: t.order + i * 1000, created:Date.now() });
+    }
+  }
+  closeModal('taskModal');
+  save();
+  toast(old ? 'Đã cập nhật công việc' : 'Đã thêm công việc');
+});
+
+function openNote(n = null){
+  $('noteForm').reset();
+  $('noteId').value = n?.id || '';
+  $('noteTitle').value = n?.title || '';
+  $('noteBody').value = n?.body || '';
+  $('noteCategory').value = n?.category || 'Cá nhân';
+  $('noteModalTitle').textContent = n ? 'Chỉnh sửa ghi chú' : 'Tạo ghi chú';
+  $('noteModal').classList.add('show');
+  setTimeout(() => $('noteTitle').focus(), 40);
+}
+function editNote(id){ const n = data.notes.find(x => x.id === id); if (n) openNote(n); }
+function deleteNote(id){ if (confirm('Xóa ghi chú này?')) { data.notes = data.notes.filter(n => n.id !== id); save(); toast('Đã xóa ghi chú'); } }
+
+$('noteForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const id = $('noteId').value;
+  const old = data.notes.find(n => n.id === id);
+  const n = { id: id || uid(), title:$('noteTitle').value.trim(), body:$('noteBody').value, category:$('noteCategory').value, updated:Date.now() };
+  if (old) Object.assign(old, n); else data.notes.push(n);
+  closeModal('noteModal');
+  save();
+  toast('Đã lưu ghi chú');
+});
+
+function playChime(){
+  if (data.settings.sound === 'off') return;
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    const ctx = new Ctx();
+    const notes = [523.25, 659.25, 783.99];
+    notes.forEach((freq, idx) => {
+      const osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      const t0 = ctx.currentTime + idx * 0.14;
+      gain.gain.setValueAtTime(0.001, t0);
+      gain.gain.exponentialRampToValueAtTime(0.15, t0 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.35);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(t0); osc.stop(t0 + 0.36);
+    });
+  } catch {}
+}
+
+async function showSysNotification(title, body, tag){
+  if ('Notification' in window && Notification.permission === 'granted') {
+    try {
+      if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+        const reg = await navigator.serviceWorker.ready;
+        if (reg && reg.showNotification) { await reg.showNotification(title, { body, tag }); return; }
+      }
+      new Notification(title, { body, tag });
+    } catch {}
+  }
+}
+
+function checkReminders(){
+  if (lastKnownDate !== today()) {
+    lastKnownDate = today();
+    reminded = loadReminded();
+    renderAll();
+  }
+  const now = new Date(), date = today(), lead = Number(data.settings?.lead ?? 10);
+  data.tasks.filter(t => t.date === date && t.start && t.state !== 'done').forEach(t => {
+    const [h,m] = t.start.split(':').map(Number);
+    const target = new Date(); target.setHours(h, m, 0, 0);
+    const diff = Math.round((target - now) / 60000);
+    const key = t.id + '-' + date;
+    if (diff <= lead && diff >= -15 && !reminded.has(key)) {
+      reminded.add(key);
+      saveReminded(reminded);
+      const statusTxt = diff > 0 ? `Còn ${diff} phút` : diff === 0 ? 'Đến giờ thực hiện' : `Đã qua ${Math.abs(diff)} phút`;
+      const msg = `${t.name} · ${statusTxt}`;
+      toast('⏰ ' + msg);
+      playChime();
+      showSysNotification('Daily Planner', msg, key);
+    }
+  });
+}
+setInterval(checkReminders, 15000);
+
+let pomo = { mode:'work', running:false, remaining:(data.settings.pomoWork ?? 25) * 60, timer:null };
+function getPomoDuration(mode){
+  if (mode === 'short') return Math.max(1, Number(data.settings.pomoShort ?? 5)) * 60;
+  if (mode === 'long') return Math.max(1, Number(data.settings.pomoLong ?? 15)) * 60;
+  return Math.max(1, Number(data.settings.pomoWork ?? 25)) * 60;
+}
+function updatePomoDisplay(){
+  const mm = String(Math.floor(pomo.remaining / 60)).padStart(2,'0');
+  const ss = String(pomo.remaining % 60).padStart(2,'0');
+  const txt = `${mm}:${ss}`;
+  $('pomoDisplay').textContent = txt;
+  $('pomoNavBadge').textContent = txt;
+  $('pomoNavBadge').classList.toggle('hidden', !pomo.running);
+  $('pomoStartBtn').textContent = pomo.running ? '⏸ Tạm dừng' : '▶ Bắt đầu';
+  document.title = pomo.running ? `⏱ ${txt} · Daily Planner` : 'Daily Planner — Quản lý công việc';
+}
+function setPomoMode(mode){
+  clearInterval(pomo.timer);
+  pomo.running = false;
+  pomo.mode = mode;
+  pomo.remaining = getPomoDuration(mode);
+  document.querySelectorAll('[data-pomo]').forEach(b => b.classList.toggle('active', b.dataset.pomo === mode));
+  $('pomoModeLabel').textContent = mode === 'work' ? 'Phiên tập trung' : mode === 'short' ? 'Nghỉ ngắn' : 'Nghỉ dài';
+  updatePomoDisplay();
+}
+function focusTaskPomo(id){
+  goto('pomodoro');
+  $('pomoTaskSelect').value = id;
+  setPomoMode('work');
+  toast('Đã chọn công việc cho phiên Pomodoro');
+}
+document.querySelectorAll('[data-pomo]').forEach(b => b.onclick = () => setPomoMode(b.dataset.pomo));
+$('pomoStartBtn').onclick = () => {
+  if (pomo.running) {
+    clearInterval(pomo.timer); pomo.running = false; updatePomoDisplay(); return;
+  }
+  pomo.running = true; updatePomoDisplay();
+  pomo.timer = setInterval(() => {
+    pomo.remaining--;
+    if (pomo.remaining <= 0) {
+      clearInterval(pomo.timer); pomo.running = false; pomo.remaining = 0; updatePomoDisplay();
+      playChime();
+      const mins = Math.round(getPomoDuration(pomo.mode) / 60);
+      if (pomo.mode === 'work') {
+        const cur = data.pomodoroLog[today()] || { count:0, minutes:0 };
+        data.pomodoroLog[today()] = { count:(cur.count||0)+1, minutes:(cur.minutes||0)+mins };
+        save();
+      }
+      const msg = pomo.mode === 'work' ? `Hoàn thành ${mins} phút tập trung! Hãy nghỉ ngơi.` : 'Hết giờ nghỉ, sẵn sàng quay lại làm việc!';
+      toast('⏱ ' + msg);
+      showSysNotification('Pomodoro · Daily Planner', msg, 'pomo-' + Date.now());
+      setPomoMode(pomo.mode === 'work' ? 'short' : 'work');
+      return;
+    }
+    updatePomoDisplay();
+  }, 1000);
+};
+$('pomoResetBtn').onclick = () => setPomoMode(pomo.mode);
+$('pomoPlusBtn').onclick = () => { pomo.remaining += 300; updatePomoDisplay(); };
+['pomoWorkMin','pomoShortMin','pomoLongMin'].forEach(id => {
+  $(id).onchange = () => {
+    data.settings.pomoWork = Math.max(1, Number($('pomoWorkMin').value) || 25);
+    data.settings.pomoShort = Math.max(1, Number($('pomoShortMin').value) || 5);
+    data.settings.pomoLong = Math.max(1, Number($('pomoLongMin').value) || 15);
+    save();
+    if (!pomo.running) setPomoMode(pomo.mode);
+  };
+});
+updatePomoDisplay();
+
+function escICS(s){ return String(s||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n'); }
+function exportICS(){
+  const list = data.tasks.filter(t => t.state !== 'done' && t.date >= today());
+  if (!list.length) { toast('Không có công việc chưa xong từ hôm nay để xuất'); return; }
+  const lead = Number(data.settings?.lead ?? 10);
+  const lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Daily Planner//VI'];
+  list.forEach(t => {
+    lines.push('BEGIN:VEVENT');
+    lines.push('UID:' + t.id + '@daily-planner');
+    const ymd = t.date.replace(/-/g,'');
+    if (t.start) {
+      const hm = t.start.replace(':','') + '00';
+      let endHM = t.end ? t.end.replace(':','') + '00' : '';
+      if (!endHM) {
+        const [hh,mm] = t.start.split(':').map(Number);
+        const dt = new Date(2000,0,1,hh,mm+30);
+        endHM = String(dt.getHours()).padStart(2,'0') + String(dt.getMinutes()).padStart(2,'0') + '00';
+      }
+      lines.push(`DTSTART:${ymd}T${hm}`);
+      lines.push(`DTEND:${ymd}T${endHM}`);
+      lines.push('BEGIN:VALARM',`TRIGGER:-PT${lead}M`,'ACTION:DISPLAY',`DESCRIPTION:${escICS(t.name)}`,'END:VALARM');
+    } else {
+      lines.push(`DTSTART;VALUE=DATE:${ymd}`);
+      lines.push(`DTEND;VALUE=DATE:${addDays(t.date,1).replace(/-/g,'')}`);
+    }
+    lines.push(`SUMMARY:${escICS(t.name)}`);
+    if (t.desc) lines.push(`DESCRIPTION:${escICS(t.desc)}`);
+    lines.push('END:VEVENT');
+  });
+  lines.push('END:VCALENDAR');
+  download('daily-planner-' + today() + '.ics', lines.join('\r\n'), 'text/calendar;charset=utf-8');
+  toast('Đã xuất file .ics! Hãy mở file để nhập vào Google/Apple Calendar.');
+}
+$('exportIcsBtn').onclick = exportICS;
+
+document.querySelectorAll('[data-page]').forEach(b => b.onclick = () => goto(b.dataset.page));
+document.querySelectorAll('[data-goto]').forEach(b => b.onclick = () => goto(b.dataset.goto));
+$('addTaskBtn').onclick = () => openTask();
+$('addForDate').onclick = () => openTask(selectedDate);
+$('todayBtn').onclick = () => { selectedDate = today(); calendarDate = new Date(); goto('dashboard'); renderAll(); };
+$('themeToggle').onclick = () => { data.settings.theme = data.settings.theme === 'dark' ? 'light' : 'dark'; applyTheme(); save(); };
+$('timeline24Toggle').onclick = () => { data.settings.show24h = !data.settings.show24h; save(); };
+$('taskSearch').oninput = renderTasks;
+$('taskStatus').onchange = renderTasks;
+$('taskPriority').onchange = renderTasks;
+$('taskSort').onchange = renderTasks;
+$('noteSearch').oninput = renderNotes;
+$('noteCatFilter').onchange = renderNotes;
+$('prevMonth').onclick = () => { calendarDate.setMonth(calendarDate.getMonth() - 1); renderCalendar(); };
+$('nextMonth').onclick = () => { calendarDate.setMonth(calendarDate.getMonth() + 1); renderCalendar(); };
+
+function renderNotifyState(){
+  $('notifyState').textContent = ('Notification' in window) ? 'Trạng thái hiện tại: ' + Notification.permission : 'Trình duyệt không hỗ trợ Notification API';
+}
+$('notifyPermission').onclick = async () => {
+  if (!('Notification' in window)) { toast('Trình duyệt không hỗ trợ thông báo'); return; }
+  const p = await Notification.requestPermission();
+  renderNotifyState();
+  toast(p === 'granted' ? 'Đã bật thông báo trình duyệt' : 'Chưa được cấp quyền thông báo');
+};
+$('reminderLead').value = String(data.settings.lead ?? 10);
+$('reminderSound').value = data.settings.sound ?? 'on';
+renderNotifyState();
+$('saveReminder').onclick = () => {
+  data.settings.lead = Number($('reminderLead').value);
+  data.settings.sound = $('reminderSound').value;
+  save();
+  toast('Đã lưu cài đặt nhắc nhở');
+};
+$('testSoundBtn').onclick = () => { playChime(); toast('Đã phát âm thanh thử'); };
+
+function download(name, content, type = 'application/json'){
+  const a = document.createElement('a');
+  const url = URL.createObjectURL(new Blob([content], { type }));
+  a.href = url; a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+$('exportBtn').onclick = () => {
+  data.settings.lastBackupAt = Date.now();
+  save({ sync:false });
+  download('daily-planner-backup-' + today() + '.json', JSON.stringify({ ...data, exportedAt:new Date().toISOString() }, null, 2));
+  toast('Đã xuất bản sao JSON');
+};
+$('importFile').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const obj = JSON.parse(await f.text());
+    if (!Array.isArray(obj.tasks) || !Array.isArray(obj.notes)) throw Error();
+    if (confirm('Nhập bản sao sẽ thay thế dữ liệu hiện tại. Tiếp tục?')) {
+      data = normalizeData(obj);
+      ensureOrders();
+      applyTheme();
+      $('reminderLead').value = String(data.settings.lead ?? 10);
+      $('reminderSound').value = data.settings.sound ?? 'on';
+      save();
+      toast('Đã nhập dữ liệu thành công');
+    }
+  } catch { toast('Tệp sao lưu không hợp lệ'); }
+  e.target.value = '';
+};
+$('clearData').onclick = () => {
+  if (confirm('Xóa vĩnh viễn toàn bộ công việc và ghi chú trên trình duyệt này?')) {
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(PENDING_KEY);
+    data = normalizeData({});
+    applyTheme();
+    save({ sync:false });
+    toast('Đã xóa dữ liệu');
+  }
+};
+
+function cloudConfig(){
+  return {
+    url: $('supabaseUrl').value.trim().replace(/\/$/,''),
+    key: $('supabaseKey').value.trim(),
+    id: $('syncId').value.trim(),
+    autoSync: $('autoSyncToggle').checked
+  };
+}
+function loadCloudConfig(){
+  const c = safeParse(localStorage.getItem(CLOUD_KEY), {});
+  $('supabaseUrl').value = c.url || '';
+  $('supabaseKey').value = c.key || '';
+  $('syncId').value = c.id || '';
+  $('autoSyncToggle').checked = !!c.autoSync;
+}
+$('genSyncId').onclick = () => {
+  const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+  let out = 'planner-';
+  const arr = new Uint8Array(20);
+  crypto.getRandomValues(arr);
+  arr.forEach(v => out += chars[v % chars.length]);
+  $('syncId').value = out;
+  toast('Đã tạo Sync ID bảo mật 28 ký tự');
+};
+$('saveCloud').onclick = () => {
+  const c = cloudConfig();
+  if (!c.url || !c.key || !c.id) { toast('Vui lòng nhập đủ URL, Key và ID'); return; }
+  localStorage.setItem(CLOUD_KEY, JSON.stringify(c));
+  data.settings.autoSync = c.autoSync;
+  save({ sync:false });
+  $('cloudStatus').textContent = '✓ Đã lưu cấu hình cloud trên trình duyệt này.';
+  toast('Đã lưu cấu hình cloud');
+};
+$('autoSyncToggle').onchange = () => {
+  const c = cloudConfig();
+  if (c.url && c.key && c.id) {
+    localStorage.setItem(CLOUD_KEY, JSON.stringify(c));
+    data.settings.autoSync = c.autoSync;
+    save({ sync:c.autoSync });
+  }
+};
+
+async function cloudRequest(method, payload){
+  const c = cloudConfig();
+  if (!c.url || !c.key || !c.id) throw Error('Bạn cần cấu hình Supabase trước');
+  const endpoint = method === 'POST'
+    ? `${c.url}/rest/v1/planner_backup?on_conflict=id`
+    : `${c.url}/rest/v1/planner_backup?id=eq.${encodeURIComponent(c.id)}&select=*`;
+  const headers = {
+    apikey: c.key,
+    'Content-Type': 'application/json',
+    Prefer: method === 'POST' ? 'resolution=merge-duplicates,return=representation' : 'return=representation'
+  };
+  if (c.key.startsWith('eyJ')) headers.Authorization = 'Bearer ' + c.key;
+
+  const res = await fetch(endpoint, { method, headers, body: payload ? JSON.stringify(payload) : undefined });
+  if (!res.ok) throw Error('Supabase lỗi ' + res.status + ': ' + (await res.text()).slice(0, 220));
+  return res.status === 204 ? [] : res.json();
+}
+
+async function pushToCloud(silent = false){
+  const c = cloudConfig();
+  if (!c.url || !c.key || !c.id) return;
+  if (!navigator.onLine) {
+    localStorage.setItem(PENDING_KEY, '1');
+    $('cloudStatus').textContent = '⏳ Đang ngoại tuyến — sẽ tự đồng bộ khi có mạng.';
+    return;
+  }
+  try {
+    const payload = { id:c.id, payload:data, updated_at:new Date(data.updatedAt || Date.now()).toISOString() };
+    await cloudRequest('POST', payload);
+    localStorage.removeItem(PENDING_KEY);
+    $('cloudStatus').textContent = '✓ Đã đồng bộ lên Supabase lúc ' + new Date().toLocaleTimeString('vi-VN');
+    if (!silent) toast('Đồng bộ lên cloud thành công');
+  } catch(e) {
+    localStorage.setItem(PENDING_KEY, '1');
+    $('cloudStatus').textContent = 'Lỗi đồng bộ: ' + e.message;
+    if (!silent) toast('Không thể đồng bộ lên cloud');
+  }
+}
+
+async function pullFromCloud(autoCheck = false){
+  const c = cloudConfig();
+  if (!c.url || !c.key || !c.id || !navigator.onLine) return;
+  try {
+    const rows = await cloudRequest('GET');
+    if (!rows.length) {
+      if (!autoCheck) throw Error('Chưa có bản sao cho ID này');
+      return;
+    }
+    const cloudTime = Date.parse(rows[0].updated_at || '') || rows[0].payload?.updatedAt || 0;
+    const localTime = data.updatedAt || 0;
+    const hasPending = localStorage.getItem(PENDING_KEY) === '1';
+
+    if (autoCheck) {
+      if (cloudTime > localTime + 2000) {
+        if (hasPending && !confirm('Cloud có dữ liệu mới hơn, nhưng thiết bị này cũng có thay đổi chưa đồng bộ. Tải bản từ Cloud về?')) return;
+        data = normalizeData(rows[0].payload);
+        ensureOrders(); applyTheme(); save({ sync:false });
+        $('cloudStatus').textContent = '✓ Tự động cập nhật từ cloud lúc ' + new Date().toLocaleTimeString('vi-VN');
+        toast('☁️ Đã cập nhật dữ liệu mới từ cloud');
+      } else if (hasPending) {
+        await pushToCloud(true);
+      }
+      return;
+    }
+
+    if (!confirm('Tải dữ liệu cloud về sẽ thay thế dữ liệu trên thiết bị này. Tiếp tục?')) return;
+    data = normalizeData(rows[0].payload);
+    ensureOrders(); applyTheme();
+    $('reminderLead').value = String(data.settings.lead ?? 10);
+    $('reminderSound').value = data.settings.sound ?? 'on';
+    localStorage.removeItem(PENDING_KEY);
+    save({ sync:false });
+    $('cloudStatus').textContent = '✓ Đã tải dữ liệu cloud về lúc ' + new Date().toLocaleTimeString('vi-VN');
+    toast('Đã tải dữ liệu cloud');
+  } catch(e) {
+    $('cloudStatus').textContent = 'Lỗi tải cloud: ' + e.message;
+    if (!autoCheck) toast('Không thể tải dữ liệu');
+  }
+}
+
+function scheduleAutoSync(){
+  const c = cloudConfig();
+  if (!c.autoSync || !c.url || !c.key || !c.id) return;
+  localStorage.setItem(PENDING_KEY, '1');
+  clearTimeout(autoSyncTimer);
+  autoSyncTimer = setTimeout(() => pushToCloud(true), 2500);
+}
+
+$('syncCloud').onclick = () => pushToCloud(false);
+$('pullCloud').onclick = () => pullFromCloud(false);
+
+window.addEventListener('online', () => {
+  if (cloudConfig().autoSync && localStorage.getItem(PENDING_KEY) === '1') pushToCloud(true);
+});
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) {
+    checkReminders();
+    if (cloudConfig().autoSync) pullFromCloud(true);
+  }
+});
+window.addEventListener('focus', checkReminders);
+
+(function initPWA(){
+  const isSecureHost = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  if (!isSecureHost) {
+    $('pwaStatus').textContent = 'Đang mở dạng tệp cục bộ (file://). Dữ liệu vẫn lưu offline bình thường. Để cài đặt như ứng dụng (PWA), hãy chạy qua localhost hoặc HTTPS.';
+    return;
+  }
+  const link = document.createElement('link');
+  link.rel = 'manifest';
+  link.href = './manifest.webmanifest';
+  document.head.appendChild(link);
+  if ('serviceWorker' in navigator) {
+    fetch('./sw.js', { method:'HEAD' }).then(r => {
+      if (!r.ok) throw Error();
+      return navigator.serviceWorker.register('./sw.js');
+    }).then(() => {
+      $('pwaStatus').textContent = '✓ PWA Offline đã sẵn sàng! Bạn có thể cài đặt ứng dụng từ thanh địa chỉ trình duyệt.';
+    }).catch(() => {
+      $('pwaStatus').textContent = 'Chưa tìm thấy sw.js trên máy chủ. Hãy đặt sw.js và manifest.webmanifest cùng thư mục.';
+    });
+  } else {
+    $('pwaStatus').textContent = 'Trình duyệt không hỗ trợ Service Worker.';
+  }
+})();
+
+loadCloudConfig();
+renderAll();
+checkReminders();
+if (cloudConfig().autoSync) pullFromCloud(true);
+</script>
+</body>
+</html>
