@@ -1,3 +1,4 @@
+```html
 <!doctype html>
 <html lang="vi" data-theme="aurora">
 <head>
@@ -16,7 +17,7 @@
   --hero:linear-gradient(135deg,#5b4be2 0%,#8366ff 55%,#39b89a 100%);
   --mesh1:rgba(101,84,232,.13);--mesh2:rgba(22,156,115,.1);
   --shadow:0 10px 30px rgba(31,36,68,.06), 0 1px 3px rgba(31,36,68,.04);
-  --radius:20px;--input:#fff;--pillbg:#eef0f7;--theme-hex:#f4f5fb
+  --radius:20px;--input:#fff;--pillbg:#eef0f7
 }
 :root[data-theme="pastel"]{
   --bg:#faf6ef;--panel:rgba(255,253,249,.94);--panel2:#fdf9f2;--ink:#2d2622;--muted:#847870;--line:#efe6d8;
@@ -24,7 +25,7 @@
   --hero:linear-gradient(135deg,#e07a5f 0%,#f2a679 55%,#81b29a 100%);
   --mesh1:rgba(224,122,95,.14);--mesh2:rgba(129,178,154,.15);
   --shadow:0 10px 28px rgba(92,66,46,.07);
-  --radius:22px;--input:#fffdf9;--pillbg:#f4ece1;--theme-hex:#faf6ef
+  --radius:22px;--input:#fffdf9;--pillbg:#f4ece1
 }
 :root[data-theme="studio"]{
   --bg:#f1f5fb;--panel:rgba(255,255,255,.96);--panel2:#f8fafd;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;
@@ -32,7 +33,7 @@
   --hero:linear-gradient(135deg,#1d4ed8 0%,#3b82f6 60%,#0ea5e9 100%);
   --mesh1:rgba(37,99,235,.12);--mesh2:rgba(14,165,233,.1);
   --shadow:0 10px 28px rgba(15,23,42,.06);
-  --radius:16px;--input:#fff;--pillbg:#f1f5f9;--theme-hex:#f1f5fb
+  --radius:16px;--input:#fff;--pillbg:#f1f5f9
 }
 :root[data-theme="dark"]{
   --bg:#0b0e17;--panel:rgba(20,25,39,.92);--panel2:#1a2033;--ink:#eef2ff;--muted:#94a0be;--line:#27304a;
@@ -40,7 +41,7 @@
   --hero:linear-gradient(135deg,#3730a3 0%,#6d28d9 55%,#0f766e 100%);
   --mesh1:rgba(132,117,255,.16);--mesh2:rgba(45,212,191,.1);
   --shadow:0 14px 36px rgba(0,0,0,.45);
-  --radius:20px;--input:#111626;--pillbg:#232a42;--theme-hex:#0b0e17
+  --radius:20px;--input:#111626;--pillbg:#232a42
 }
 
 *{box-sizing:border-box}
@@ -63,11 +64,11 @@ button,input,textarea,select{font:inherit}
 button{cursor:pointer;border:0;transition:all .18s ease}
 code{background:var(--pillbg);padding:2px 6px;border-radius:6px;font-size:12px}
 
-.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+.app{display:grid;grid-template-columns:264px 1fr;min-height:100vh}
 .sidebar{
   background:var(--panel);backdrop-filter:blur(16px);
   border-right:1px solid var(--line);padding:22px 16px;
-  display:flex;flex-direction:column;gap:18px
+  display:flex;flex-direction:column;gap:16px
 }
 .brand{display:flex;align-items:center;gap:12px;padding:2px 8px;font-size:18px;font-weight:800;letter-spacing:-.4px}
 .logo{
@@ -99,10 +100,15 @@ code{background:var(--pillbg);padding:2px 6px;border-radius:6px;font-size:12px}
 .themebtn i{width:18px;height:18px;border-radius:50%;display:block;border:2px solid rgba(255,255,255,.7);box-shadow:0 2px 5px rgba(0,0,0,.15)}
 .themebtn.active{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
 
-.sidebottom{
+.quotebox{
   margin-top:auto;background:linear-gradient(145deg,var(--accent-soft),transparent);
-  border:1px solid var(--line);border-radius:16px;padding:14px;color:var(--ink);font-size:12px;line-height:1.5
+  border:1px solid var(--line);border-radius:16px;padding:14px;color:var(--ink);font-size:12px;line-height:1.55
 }
+.quotebox-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:11px;font-weight:800;color:var(--accent)}
+.quotebox-head button{background:var(--panel);color:var(--muted);padding:3px 8px;border-radius:8px;font-size:11px;border:1px solid var(--line)}
+.quotebox-head button:hover{color:var(--accent);border-color:var(--accent)}
+.quotebox blockquote{margin:0;font-style:italic;color:var(--ink)}
+.quotebox cite{display:block;margin-top:6px;font-style:normal;font-size:11px;color:var(--muted);font-weight:600}
 
 .main{padding:24px 32px 48px;max-width:1500px;width:100%;margin:auto;min-width:0}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:20px;flex-wrap:wrap}
@@ -122,21 +128,14 @@ code{background:var(--pillbg);padding:2px 6px;border-radius:6px;font-size:12px}
 .iconbtn{width:38px;height:38px;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:var(--ink);display:grid;place-items:center}
 .iconbtn:hover{border-color:var(--accent);color:var(--accent)}
 
-/* Hero Banner */
 .hero{
   background:var(--hero);color:#fff;border-radius:22px;padding:22px 26px;
-  margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
   position:relative;overflow:hidden;box-shadow:0 16px 36px color-mix(in srgb, var(--accent) 26%, transparent)
 }
-.hero::after{
-  content:"";position:absolute;right:-40px;top:-50px;width:220px;height:220px;
-  border-radius:50%;background:rgba(255,255,255,.11);pointer-events:none
-}
-.hero::before{
-  content:"";position:absolute;right:120px;bottom:-70px;width:160px;height:160px;
-  border-radius:50%;background:rgba(255,255,255,.07);pointer-events:none
-}
-.hero-left{position:relative;z-index:1;max-width:600px}
+.hero::after{content:"";position:absolute;right:-40px;top:-50px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.11);pointer-events:none}
+.hero::before{content:"";position:absolute;right:120px;bottom:-70px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.07);pointer-events:none}
+.hero-left{position:relative;z-index:1;max-width:620px}
 .hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);padding:4px 11px;border-radius:99px;font-size:11px;font-weight:700;backdrop-filter:blur(6px);margin-bottom:8px}
 .hero-title{font-size:24px;font-weight:800;margin:0 0 6px;letter-spacing:-.5px}
 .hero-sub{font-size:13px;opacity:.92;margin:0}
@@ -150,15 +149,14 @@ code{background:var(--pillbg);padding:2px 6px;border-radius:6px;font-size:12px}
 .ringfg{fill:none;stroke:#fff;stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset .45s ease}
 .ringtxt{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:16px}
 
-/* Quick Add */
 .quickadd{
   display:flex;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);
-  border-radius:16px;padding:8px 10px;margin-bottom:20px;box-shadow:var(--shadow);flex-wrap:wrap
+  border-radius:16px;padding:8px 10px;margin-bottom:18px;box-shadow:var(--shadow);flex-wrap:wrap
 }
 .quickadd input{flex:1;min-width:190px;border:0;background:transparent;color:var(--ink);padding:8px;outline:none;font-weight:500}
 .quickadd select{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:10px;padding:7px 10px;outline:none;font-size:12px;font-weight:600}
 
-.gridstats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:20px}
+.gridstats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:18px}
 .stat,.panel{background:var(--panel);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
 .stat{padding:17px 19px;position:relative;overflow:hidden;transition:transform .2s}
 .stat:hover{transform:translateY(-3px)}
@@ -171,11 +169,32 @@ code{background:var(--pillbg);padding:2px 6px;border-radius:6px;font-size:12px}
 .statfoot{font-size:11px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:6px}
 .staticon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
 
-.content{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.95fr);gap:18px}
+.content{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(310px,1fr);gap:18px}
 .panel{padding:20px;margin-bottom:18px}
 .panelhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px;flex-wrap:wrap}
 .paneltitle{font-size:16px;font-weight:800;letter-spacing:-.2px}
 .sub{font-size:12px;color:var(--muted)}
+
+/* Daily Check-in / Mood Tracker */
+.moodrow{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:11px}
+.moodbtn{
+  padding:9px 6px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel2);
+  color:var(--ink);font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px
+}
+.moodbtn span{font-size:20px;line-height:1.1}
+.moodbtn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.moodbtn.active{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);box-shadow:0 4px 12px color-mix(in srgb, var(--accent) 18%, transparent)}
+.checkin-row{display:flex;gap:8px;align-items:center}
+.checkin-row input{flex:1;border:1px solid var(--line);border-radius:11px;padding:9px 11px;background:var(--input);color:var(--ink);outline:none;font-size:13px}
+.checkin-row input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.moodstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.moodday{
+  padding:6px 4px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);
+  text-align:center;font-size:10px;color:var(--muted);cursor:pointer
+}
+.moodday:hover{border-color:var(--accent)}
+.moodday b{display:block;font-size:15px;margin-bottom:2px}
+.checkin-quote{margin-top:11px;padding:10px 12px;border-radius:11px;background:var(--panel2);border-left:3px solid var(--accent);font-size:12px;color:var(--muted);font-style:italic}
 
 /* Tasks & Subtasks */
 .tasklist{display:grid;gap:10px}
@@ -246,7 +265,22 @@ code{background:var(--pillbg);padding:2px 6px;border-radius:6px;font-size:12px}
 .kmove button{font-size:10px;padding:3px 7px;border-radius:7px;background:var(--pillbg);color:var(--muted);font-weight:700}
 .kmove button:hover{background:var(--accent-soft);color:var(--accent)}
 
-/* Timeline, Calendar, Notes, Stats */
+/* Ambient Sound Panel in Pomodoro */
+.ambientbox{
+  margin-top:20px;padding:16px;border-radius:16px;border:1px solid var(--line);
+  background:var(--panel2);text-align:left
+}
+.ambienthead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.ambientgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:12px}
+.ambbtn{
+  padding:9px 6px;border-radius:11px;border:1.5px solid var(--line);background:var(--panel);
+  color:var(--ink);font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px
+}
+.ambbtn span{font-size:18px}
+.ambbtn.active{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.ambcontrols{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.ambcontrols input[type="range"]{flex:1;min-width:120px;accent-color:var(--accent)}
+
 .empty{text-align:center;padding:28px 14px;color:var(--muted);background:var(--panel2);border-radius:14px;border:1px dashed var(--line)}
 .empty b{display:block;color:var(--ink);margin:8px 0 4px}
 .timeline{display:grid;gap:0}
@@ -323,7 +357,7 @@ code{background:var(--pillbg);padding:2px 6px;border-radius:6px;font-size:12px}
 .weeklbl{font-size:11px;color:var(--muted);font-weight:700}
 .weeknum{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
 
-.pomowrap{max-width:620px;margin:auto;text-align:center}
+.pomowrap{max-width:650px;margin:auto;text-align:center}
 .pomomodes{display:inline-flex;gap:6px;background:var(--pillbg);padding:5px;border-radius:14px;margin-bottom:20px;flex-wrap:wrap;justify-content:center}
 .pomomodes button{padding:8px 16px;border-radius:10px;background:transparent;color:var(--muted);font-weight:700}
 .pomomodes button.active{background:var(--panel);color:var(--accent);box-shadow:var(--shadow)}
@@ -340,7 +374,7 @@ code{background:var(--pillbg);padding:2px 6px;border-radius:6px;font-size:12px}
   .app{grid-template-columns:1fr}
   .sidebar{position:sticky;top:0;z-index:15;padding:10px 13px;border-right:0;border-bottom:1px solid var(--line);flex-direction:row;align-items:center;gap:10px}
   .brand{font-size:0;padding:0}.logo{width:35px;height:35px}
-  .navlabel,.sidebottom,.themepicker{display:none}
+  .navlabel,.quotebox,.themepicker{display:none}
   .nav{display:flex;overflow:auto;gap:4px;flex:1}
   .nav button{white-space:nowrap;padding:8px 10px}
   .nav button.active{box-shadow:none}
@@ -359,6 +393,7 @@ code{background:var(--pillbg);padding:2px 6px;border-radius:6px;font-size:12px}
   .formgrid{grid-template-columns:1fr}
   .taskactions{opacity:1}
   .pomotime{font-size:54px}
+  .ambientgrid{grid-template-columns:repeat(3,1fr)}
 }
 </style>
 </head>
@@ -381,7 +416,7 @@ code{background:var(--pillbg);padding:2px 6px;border-radius:6px;font-size:12px}
    <button data-page="notes"><span class="navleft"><span class="navico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>Ghi chú</span></button>
    <button data-page="pomodoro"><span class="navleft"><span class="navico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg></span>Tập trung</span><span class="navbadge hidden" id="pomoNavBadge">25:00</span></button>
   </nav>
-  <div class="navlabel" style="margin-top:20px">CÁ NHÂN</div>
+  <div class="navlabel" style="margin-top:18px">CÁ NHÂN</div>
   <nav class="nav">
    <button data-page="settings"><span class="navleft"><span class="navico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg></span>Cài đặt & sao lưu</span></button>
   </nav>
@@ -397,7 +432,11 @@ code{background:var(--pillbg);padding:2px 6px;border-radius:6px;font-size:12px}
   </div>
  </div>
 
- <div class="sidebottom">✦ <b>Mẹo nhỏ:</b> Nhấn phím <b>N</b> để thêm công việc nhanh từ bất cứ đâu.</div>
+ <div class="quotebox">
+  <div class="quotebox-head"><span>✦ CÂU NÓI HÔM NAY</span><button type="button" id="nextQuoteBtn" title="Đổi câu khác">↻ Đổi câu</button></div>
+  <blockquote id="quoteText"></blockquote>
+  <cite id="quoteSource"></cite>
+ </div>
 </aside>
 
 <main class="main">
@@ -420,7 +459,7 @@ code{background:var(--pillbg);padding:2px 6px;border-radius:6px;font-size:12px}
    <div class="hero-left">
     <div class="hero-badge" id="heroStreak">🔥 Chuỗi 0 ngày hoàn thành</div>
     <h2 class="hero-title" id="heroGreeting">Chào ngày mới hiệu quả!</h2>
-    <p class="hero-sub" id="heroSummary">Hôm nay bạn chưa có nhiệm vụ nào. Hãy thêm mục tiêu đầu tiên nhé!</p>
+    <p class="hero-sub" id="heroSummary">Hôm nay bạn chưa có nhiệm vụ nào.</p>
    </div>
    <div class="hero-right">
     <div class="hero-clock">
@@ -477,6 +516,22 @@ code{background:var(--pillbg);padding:2px 6px;border-radius:6px;font-size:12px}
    </div>
 
    <div>
+    <div class="panel">
+     <div class="panelhead"><div><div class="paneltitle">Tổng kết cuối ngày</div><div class="sub" id="checkinStatus">Đánh giá năng lượng & điều hài lòng hôm nay</div></div></div>
+     <div class="moodrow" id="checkinMoods">
+      <button type="button" class="moodbtn" data-mood="great"><span>😄</span>Rất tốt</button>
+      <button type="button" class="moodbtn" data-mood="good"><span>🙂</span>Ổn</button>
+      <button type="button" class="moodbtn" data-mood="ok"><span>😐</span>Bình thường</button>
+      <button type="button" class="moodbtn" data-mood="tired"><span>😫</span>Mệt</button>
+     </div>
+     <div class="checkin-row">
+      <input id="checkinNote" maxlength="200" placeholder="Điều hài lòng nhất hôm nay...">
+      <button type="button" class="btn primary small" id="saveCheckinBtn">Lưu</button>
+     </div>
+     <div class="checkin-quote" id="checkinQuote"></div>
+     <div class="moodstrip" id="moodStrip"></div>
+    </div>
+
     <div class="panel">
      <div class="panelhead"><div><div class="paneltitle">Thống kê 7 ngày qua</div><div class="sub" id="weeklySummary">Hiệu suất tuần</div></div></div>
      <div class="weekchart" id="weeklyStats"></div>
@@ -546,7 +601,7 @@ code{background:var(--pillbg);padding:2px 6px;border-radius:6px;font-size:12px}
  <section id="pomodoro" class="section">
   <div class="panel pomowrap">
    <div class="paneltitle">Bộ đếm tập trung (Pomodoro)</div>
-   <p class="sub" style="margin-bottom:16px">Chia phiên làm việc sâu để hoàn thành công việc hiệu quả hơn</p>
+   <p class="sub" style="margin-bottom:16px">Chia phiên làm việc sâu kèm âm thanh tập trung tạo trực tiếp trên trình duyệt</p>
    <div class="pomomodes">
     <button class="active" data-pomo="work">Tập trung</button>
     <button data-pomo="short">Nghỉ ngắn</button>
@@ -554,7 +609,7 @@ code{background:var(--pillbg);padding:2px 6px;border-radius:6px;font-size:12px}
    </div>
    <div class="sub" id="pomoModeLabel">Phiên tập trung</div>
    <div class="pomotime" id="pomoDisplay">25:00</div>
-   <div class="field" style="max-width:360px;margin:0 auto 14px;text-align:left">
+   <div class="field" style="max-width:380px;margin:0 auto 14px;text-align:left">
     <label>Đang tập trung cho công việc</label>
     <select id="pomoTaskSelect"><option value="">— Chọn công việc (tùy chọn) —</option></select>
    </div>
@@ -563,7 +618,27 @@ code{background:var(--pillbg);padding:2px 6px;border-radius:6px;font-size:12px}
     <button class="btn" id="pomoResetBtn">↺ Đặt lại</button>
     <button class="btn" id="pomoPlusBtn">+5 phút</button>
    </div>
-   <div class="formgrid" style="max-width:420px;margin:18px auto 12px;text-align:left">
+
+   <div class="ambientbox">
+    <div class="ambienthead">
+     <div><b>🎧 Âm thanh tập trung (Ambient Sound)</b><div class="sub">Không cần mạng hay mở YouTube, chống xao nhãng</div></div>
+     <button type="button" class="btn small" id="ambientToggleBtn">▶ Bật âm nền</button>
+    </div>
+    <div class="ambientgrid" id="ambientGrid">
+     <button type="button" class="ambbtn active" data-amb="rain"><span>🌧️</span>Mưa rơi</button>
+     <button type="button" class="ambbtn" data-amb="brown"><span>🌊</span>Ồn nâu</button>
+     <button type="button" class="ambbtn" data-amb="white"><span>☁️</span>Ồn trắng</button>
+     <button type="button" class="ambbtn" data-amb="cafe"><span>☕</span>Quán ấm</button>
+     <button type="button" class="ambbtn" data-amb="off"><span>🔇</span>Tắt âm</button>
+    </div>
+    <div class="ambcontrols">
+     <span>Âm lượng:</span>
+     <input type="range" id="ambientVolume" min="5" max="100" value="45">
+     <label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="ambientAutoStop" checked> Tự tắt khi hết phiên</label>
+    </div>
+   </div>
+
+   <div class="formgrid" style="max-width:440px;margin:18px auto 6px;text-align:left">
     <div class="field"><label>Tập trung (phút)</label><input type="number" id="pomoWorkMin" min="1" max="120" value="25"></div>
     <div class="field"><label>Nghỉ ngắn (phút)</label><input type="number" id="pomoShortMin" min="1" max="60" value="5"></div>
     <div class="field"><label>Nghỉ dài (phút)</label><input type="number" id="pomoLongMin" min="1" max="60" value="15"></div>
@@ -575,7 +650,7 @@ code{background:var(--pillbg);padding:2px 6px;border-radius:6px;font-size:12px}
  <section id="settings" class="section">
   <div class="panel">
    <div class="paneltitle">Giao diện & Màu sắc</div>
-   <p class="sub">Chọn phong cách phù hợp với mắt bạn (tự động đồng bộ cùng dữ liệu).</p>
+   <p class="sub">Chọn phong cách phù hợp với mắt bạn.</p>
    <div class="rowgap" style="margin-top:10px">
     <button class="btn" data-settheme="aurora">🟣 Aurora Kính Mờ</button>
     <button class="btn" data-settheme="pastel">🍑 Pastel Ấm Áp</button>
@@ -585,7 +660,7 @@ code{background:var(--pillbg);padding:2px 6px;border-radius:6px;font-size:12px}
   </div>
 
   <div class="panel">
-   <div class="paneltitle">Thông báo & Nhắc nhở</div>
+   <div class="paneltitle">Thông báo & Âm thanh chuông</div>
    <div class="settingsbox" style="margin-top:12px">
     <h3>🔔 Thông báo trên trình duyệt</h3>
     <p class="sub">Cho phép hiển thị thông báo khi đến giờ công việc hoặc khi vừa mở lại tab.</p>
@@ -593,18 +668,25 @@ code{background:var(--pillbg);padding:2px 6px;border-radius:6px;font-size:12px}
     <span id="notifyState" class="syncstatus"></span>
    </div>
    <div class="settingsbox">
-    <h3>⏰ Thời gian nhắc & Âm thanh</h3>
-    <div class="formgrid" style="max-width:460px">
+    <h3>⏰ Thời gian nhắc & Chọn tiếng chuông</h3>
+    <div class="formgrid" style="max-width:520px">
      <div class="field"><label>Nhắc trước khi đến giờ</label>
       <select id="reminderLead"><option value="0">Đúng giờ</option><option value="5">5 phút</option><option value="10">10 phút</option><option value="15">15 phút</option><option value="30">30 phút</option><option value="60">1 giờ</option></select>
      </div>
-     <div class="field"><label>Chuông âm thanh nhẹ</label>
-      <select id="reminderSound"><option value="on">Bật chuông</option><option value="off">Tắt tiếng</option></select>
+     <div class="field"><label>Kiểu chuông thông báo</label>
+      <select id="reminderSound">
+       <option value="chime">✨ Chuông pha lê nhẹ</option>
+       <option value="bell">🔔 Chuông đồng ngân vang</option>
+       <option value="marimba">🎵 Marimba vui tươi</option>
+       <option value="zen">🧘 Chuông thiền thư giãn</option>
+       <option value="digital">⏰ Báo thức điện tử rõ</option>
+       <option value="off">🔇 Tắt tiếng chuông</option>
+      </select>
      </div>
     </div>
     <div class="rowgap">
      <button class="btn" id="saveReminder">Lưu cài đặt</button>
-     <button class="btn" id="testSoundBtn">♪ Thử chuông</button>
+     <button class="btn primary small" id="testSoundBtn">♪ Nghe thử chuông</button>
      <button class="btn" onclick="exportICS()">📅 Xuất lịch (.ics)</button>
     </div>
    </div>
@@ -720,6 +802,34 @@ const CLOUD_KEY = 'dailyPlannerCloud';
 const REMIND_KEY = 'dailyPlannerReminded';
 const PENDING_KEY = 'dailyPlannerPendingSync';
 const THEMES = ['aurora','pastel','studio','dark'];
+const SOUNDS = ['chime','bell','marimba','zen','digital','off'];
+
+const QUOTES = [
+  { t:'Có công mài sắt, có ngày nên kim.', s:'Tục ngữ Việt Nam' },
+  { t:'Kiến tha lâu cũng đầy tổ.', s:'Tục ngữ Việt Nam' },
+  { t:'Nước chảy đá mòn.', s:'Thành ngữ Việt Nam' },
+  { t:'Lửa thử vàng, gian nan thử sức.', s:'Tục ngữ Việt Nam' },
+  { t:'Đi một ngày đàng, học một sàng khôn.', s:'Tục ngữ Việt Nam' },
+  { t:'Chớ thấy sóng cả mà ngã tay chèo.', s:'Tục ngữ Việt Nam' },
+  { t:'Thất bại là mẹ thành công.', s:'Tục ngữ Việt Nam' },
+  { t:'Học thầy không tày học bạn.', s:'Tục ngữ Việt Nam' },
+  { t:'Tích tiểu thành đại, góp gió thành bão.', s:'Thành ngữ Việt Nam' },
+  { t:'Một cây làm chẳng nên non, ba cây chụm lại nên hòn núi cao.', s:'Ca dao Việt Nam' },
+  { t:'Hành trình vạn dặm luôn bắt đầu từ một bước chân.', s:'Lão Tử' },
+  { t:'Không cần phải hoàn hảo để bắt đầu, nhưng phải bắt đầu để trở nên tốt hơn.', s:'Zig Ziglar' },
+  { t:'Kỷ luật là cây cầu nối giữa mục tiêu và thành tựu.', s:'Jim Rohn' },
+  { t:'Cách tốt nhất để dự đoán tương lai là tự tạo ra nó.', s:'Peter Drucker' },
+  { t:'Đừng đếm từng ngày, hãy khiến mỗi ngày đều đáng giá.', s:'Muhammad Ali' },
+  { t:'Làm từng việc nhỏ một cách xuất sắc, kết quả lớn sẽ tự tìm đến.', s:'Lời nhắn mỗi ngày' },
+  { t:'Tập trung vào tiến bộ hôm nay, không cần so sánh mình với ai khác.', s:'Động lực hàng ngày' },
+  { t:'Nghỉ ngơi một chút cũng là một phần của hành trình đi xa.', s:'Lời khuyên tập trung' },
+  { t:'Việc hôm nay chớ để ngày mai.', s:'Tục ngữ Việt Nam' },
+  { t:'Cần cù bù thông minh.', s:'Tục ngữ Việt Nam' },
+  { t:'Mỗi ngày hoàn thành 1% tốt hơn hôm qua, sau một năm bạn sẽ khác biệt rất nhiều.', s:'James Clear' },
+  { t:'Sự kiên trì biến điều tưởng chừng không thể thành thói quen nhẹ nhàng.', s:'Động lực hàng ngày' },
+  { t:'Khó khăn chỉ là bài kiểm tra xem bạn muốn thành công đến mức nào.', s:'Danh ngôn' },
+  { t:'Hãy tử tế với bản thân ngay cả trong những ngày làm việc mệt mỏi nhất.', s:'Chăm sóc tinh thần' }
+];
 
 const fmtLocalISO = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const today = () => fmtLocalISO(new Date());
@@ -731,9 +841,10 @@ const fmtDate = s => { if(!s) return ''; const [y,m,d] = s.split('-').map(Number
 
 function normalizeData(raw){
   const obj = (raw && typeof raw === 'object') ? raw : {};
-  const defSettings = { lead:10, theme:'aurora', sound:'on', show24h:false, autoSync:false, taskView:'list', pomoWork:25, pomoShort:5, pomoLong:15, lastBackupAt:0 };
+  const defSettings = { lead:10, theme:'aurora', sound:'chime', ambientType:'rain', ambientVol:45, show24h:false, autoSync:false, taskView:'list', pomoWork:25, pomoShort:5, pomoLong:15, lastBackupAt:0 };
   const s = { ...defSettings, ...(obj.settings && typeof obj.settings === 'object' ? obj.settings : {}) };
   if (s.theme === 'light' || !THEMES.includes(s.theme)) s.theme = 'aurora';
+  if (s.sound === 'on' || !SOUNDS.includes(s.sound)) s.sound = 'chime';
   const tasks = Array.isArray(obj.tasks) ? obj.tasks.map(t => ({
     ...t,
     category: t.category || '💼 Công việc',
@@ -743,6 +854,7 @@ function normalizeData(raw){
   return {
     tasks,
     notes,
+    checkins: (obj.checkins && typeof obj.checkins === 'object') ? obj.checkins : {},
     pomodoroLog: (obj.pomodoroLog && typeof obj.pomodoroLog === 'object') ? obj.pomodoroLog : {},
     updatedAt: Number(obj.updatedAt) || 0,
     settings: s
@@ -758,6 +870,8 @@ let dragTaskId = null;
 let autoSyncTimer = null;
 let draftSubtasks = [];
 let lastDeleted = null;
+let selectedCheckinDate = today();
+let quoteIdx = (new Date().getDate() + new Date().getMonth() * 3) % QUOTES.length;
 
 function ensureOrders(){
   const used = new Set();
@@ -778,6 +892,15 @@ function loadReminded(){
 }
 function saveReminded(set){ localStorage.setItem(REMIND_KEY, JSON.stringify({ [today()]: [...set] })); }
 let reminded = loadReminded();
+
+function renderQuote(){
+  const q = QUOTES[quoteIdx % QUOTES.length];
+  $('quoteText').textContent = `“${q.t}”`;
+  $('quoteSource').textContent = `— ${q.s}`;
+  $('checkinQuote').textContent = `✦ “${q.t}” (${q.s})`;
+}
+$('nextQuoteBtn').onclick = () => { quoteIdx = (quoteIdx + 1) % QUOTES.length; renderQuote(); };
+renderQuote();
 
 function toast(msg, canUndo = false){
   $('toastMsg').textContent = msg;
@@ -803,8 +926,7 @@ function burstConfetti(){
   for (let i = 0; i < 18; i++) {
     const el = document.createElement('div');
     el.className = 'confetti';
-    el.style.left = cx + 'px';
-    el.style.top = cy + 'px';
+    el.style.left = cx + 'px'; el.style.top = cy + 'px';
     el.style.background = colors[i % colors.length];
     const angle = Math.random() * Math.PI * 2, dist = 70 + Math.random() * 140;
     el.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
@@ -841,6 +963,8 @@ const prioLabel = { high:'Ưu tiên cao', medium:'Trung bình', low:'Thấp' };
 const prioRank = { high:0, medium:1, low:2 };
 const stateLabel = { todo:'Chưa làm', doing:'Đang làm', done:'Hoàn thành' };
 const nextStateMap = { todo:'doing', doing:'done', done:'todo' };
+const moodEmoji = { great:'😄', good:'🙂', ok:'😐', tired:'😫' };
+const moodText = { great:'Rất tốt', good:'Ổn', ok:'Bình thường', tired:'Mệt' };
 
 function sortManual(a,b){ return (a.order ?? 0) - (b.order ?? 0); }
 function sortChrono(a,b){ return (a.date||'').localeCompare(b.date||'') || (a.start||'99:99').localeCompare(b.start||'99:99') || sortManual(a,b); }
@@ -895,31 +1019,18 @@ function taskHTML(t, showKanbanMove = false){
 
 function attachDrag(container){
   container.querySelectorAll('.task[draggable="true"]').forEach(el => {
-    el.addEventListener('dragstart', e => {
-      dragTaskId = el.dataset.id;
-      el.classList.add('dragging');
-      e.dataTransfer.effectAllowed = 'move';
-    });
-    el.addEventListener('dragend', () => {
-      el.classList.remove('dragging');
-      document.querySelectorAll('.drag-over,.drag-col').forEach(x => x.classList.remove('drag-over','drag-col'));
-      dragTaskId = null;
-    });
-    el.addEventListener('dragover', e => {
-      e.preventDefault();
-      if (dragTaskId && el.dataset.id !== dragTaskId) el.classList.add('drag-over');
-    });
+    el.addEventListener('dragstart', e => { dragTaskId = el.dataset.id; el.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; });
+    el.addEventListener('dragend', () => { el.classList.remove('dragging'); document.querySelectorAll('.drag-over,.drag-col').forEach(x => x.classList.remove('drag-over','drag-col')); dragTaskId = null; });
+    el.addEventListener('dragover', e => { e.preventDefault(); if (dragTaskId && el.dataset.id !== dragTaskId) el.classList.add('drag-over'); });
     el.addEventListener('dragleave', () => el.classList.remove('drag-over'));
     el.addEventListener('drop', e => {
       if (container.classList.contains('klist')) return;
-      e.preventDefault();
-      el.classList.remove('drag-over');
+      e.preventDefault(); el.classList.remove('drag-over');
       const targetId = el.dataset.id;
       if (!dragTaskId || dragTaskId === targetId) return;
       const ids = [...container.querySelectorAll('.task')].map(x => x.dataset.id);
       const fromIdx = ids.indexOf(dragTaskId), toIdx = ids.indexOf(targetId);
       if (fromIdx < 0 || toIdx < 0) return;
-
       ensureOrders();
       const viewTasks = ids.map(id => data.tasks.find(t => t.id === id)).filter(Boolean);
       const sortedOrders = viewTasks.map(t => t.order).sort((a,b) => a - b);
@@ -927,11 +1038,51 @@ function attachDrag(container){
       viewTasks.splice(toIdx, 0, moved);
       viewTasks.forEach((t, idx) => { t.order = sortedOrders[idx]; });
       if (container.dataset.scope === 'all') $('taskSort').value = 'manual';
-      save();
-      toast('Đã cập nhật thứ tự công việc');
+      save(); toast('Đã cập nhật thứ tự công việc');
     });
   });
 }
+
+// Daily Check-in / Mood Tracker
+function renderCheckin(){
+  const entry = data.checkins[selectedCheckinDate] || {};
+  document.querySelectorAll('#checkinMoods .moodbtn').forEach(b => b.classList.toggle('active', b.dataset.mood === entry.mood));
+  if (document.activeElement !== $('checkinNote')) $('checkinNote').value = entry.note || '';
+  $('checkinStatus').textContent = selectedCheckinDate === today()
+    ? (entry.mood ? `Đã lưu tổng kết hôm nay (${moodEmoji[entry.mood]} ${moodText[entry.mood]})` : 'Đánh giá năng lượng & điều hài lòng hôm nay')
+    : `Đang xem nhật ký ngày ${fmtDate(selectedCheckinDate)}`;
+
+  const strip = [];
+  for (let i = 6; i >= 0; i--) {
+    const dKey = addDays(today(), -i);
+    const c = data.checkins[dKey];
+    const [y,m,d] = dKey.split('-').map(Number);
+    const lbl = new Date(y, m-1, d).toLocaleDateString('vi-VN', { weekday:'short' }).replace('Th ','T');
+    const icon = c?.mood ? moodEmoji[c.mood] : '·';
+    const selStyle = dKey === selectedCheckinDate ? 'border-color:var(--accent);background:var(--accent-soft)' : '';
+    strip.push(`<div class="moodday" style="${selStyle}" onclick="selectCheckinDay('${dKey}')" title="${esc(fmtDate(dKey) + (c?.note ? ': ' + c.note : ' (Chưa ghi)'))}"><b>${icon}</b>${esc(lbl)}</div>`);
+  }
+  $('moodStrip').innerHTML = strip.join('');
+}
+function selectCheckinDay(dKey){
+  selectedCheckinDate = dKey;
+  renderCheckin();
+}
+document.querySelectorAll('#checkinMoods .moodbtn').forEach(b => {
+  b.onclick = () => {
+    const cur = data.checkins[selectedCheckinDate] || {};
+    data.checkins[selectedCheckinDate] = { ...cur, mood: b.dataset.mood, updatedAt: Date.now() };
+    save();
+    toast(`${moodEmoji[b.dataset.mood]} Đã ghi nhận tâm trạng: ${moodText[b.dataset.mood]}`);
+  };
+});
+$('saveCheckinBtn').onclick = () => {
+  const cur = data.checkins[selectedCheckinDate] || {};
+  data.checkins[selectedCheckinDate] = { mood: cur.mood || 'good', note: $('checkinNote').value.trim(), updatedAt: Date.now() };
+  save();
+  toast('✨ Đã lưu tổng kết ngày ' + fmtDate(selectedCheckinDate));
+};
+$('checkinNote').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('saveCheckinBtn').click(); } });
 
 function getStreak(){
   let streak = 0;
@@ -1008,6 +1159,7 @@ function renderDashboard(){
 
   renderTimeline(day);
   renderWeeklyStats();
+  renderCheckin();
 }
 
 function renderTimeline(tasks){
@@ -1063,11 +1215,7 @@ function renderTasks(){
   } else {
     $('allTasks').classList.add('hidden');
     $('kanbanBoard').classList.remove('hidden');
-    const cols = [
-      { key:'todo', title:'Chưa làm' },
-      { key:'doing', title:'Đang làm' },
-      { key:'done', title:'Hoàn thành' }
-    ];
+    const cols = [{ key:'todo', title:'Chưa làm' }, { key:'doing', title:'Đang làm' }, { key:'done', title:'Hoàn thành' }];
     $('kanbanBoard').innerHTML = cols.map(c => {
       const items = filtered.filter(t => t.state === c.key);
       return `<div class="kcol" data-col="${c.key}">
@@ -1083,10 +1231,8 @@ function renderTasks(){
       col.addEventListener('dragover', e => { e.preventDefault(); col.classList.add('drag-col'); });
       col.addEventListener('dragleave', () => col.classList.remove('drag-col'));
       col.addEventListener('drop', e => {
-        e.preventDefault();
-        col.classList.remove('drag-col');
-        if (!dragTaskId) return;
-        moveTaskState(dragTaskId, col.dataset.col);
+        e.preventDefault(); col.classList.remove('drag-col');
+        if (dragTaskId) moveTaskState(dragTaskId, col.dataset.col);
       });
     });
   }
@@ -1111,12 +1257,8 @@ function renderCalendar(){
 }
 
 function renderNotes(){
-  const q = $('noteSearch').value.toLowerCase();
-  const cat = $('noteCatFilter').value;
-  const arr = data.notes.filter(n =>
-    (cat === 'all' || n.category === cat) &&
-    (n.title + ' ' + n.body + ' ' + n.category).toLowerCase().includes(q)
-  ).sort((a,b) => (b.pinned - a.pinned) || (b.updated - a.updated));
+  const q = $('noteSearch').value.toLowerCase(), cat = $('noteCatFilter').value;
+  const arr = data.notes.filter(n => (cat === 'all' || n.category === cat) && (n.title + ' ' + n.body + ' ' + n.category).toLowerCase().includes(q)).sort((a,b) => (b.pinned - a.pinned) || (b.updated - a.updated));
   $('notesList').innerHTML = arr.length ? arr.map(n => `<article class="note ${n.pinned?'pinned':''}"><h3><span>${n.pinned?'📌 ':''}${esc(n.title)}</span><button class="btn small" onclick="togglePinNote('${esc(n.id)}')">${n.pinned?'Bỏ ghim':'Ghim'}</button></h3><p>${esc(n.body)}</p><div class="notefoot"><span>${esc(n.category)} · ${new Date(n.updated).toLocaleString('vi-VN')}</span><span><button class="btn small" onclick="editNote('${esc(n.id)}')">Sửa</button> <button class="btn small" onclick="deleteNote('${esc(n.id)}')">Xóa</button></span></div></article>`).join('') : '<div class="empty">✎<b>Chưa có ghi chú</b>Ghi lại những điều quan trọng để không quên.</div>';
 }
 
@@ -1159,7 +1301,7 @@ function goto(page){
   $('pageTitle').textContent = ({ dashboard:'Tổng quan hôm nay', tasks:'Công việc & Kanban', calendar:'Lịch của bạn', notes:'Sổ ghi chú', pomodoro:'Phiên tập trung', settings:'Cài đặt & giao diện' })[page];
 }
 
-// Subtask Editor inside Modal
+// Subtasks Editor
 function renderSubtaskEditor(){
   $('subtaskEditorList').innerHTML = draftSubtasks.map((s, idx) => `
     <div class="subeditor-row">
@@ -1169,12 +1311,9 @@ function renderSubtaskEditor(){
     </div>`).join('');
 }
 function addSubtaskRow(){
-  const v = $('subtaskInput').value.trim();
-  if (!v) return;
+  const v = $('subtaskInput').value.trim(); if (!v) return;
   draftSubtasks.push({ id: uid(), text: v, done: false });
-  $('subtaskInput').value = '';
-  renderSubtaskEditor();
-  $('subtaskInput').focus();
+  $('subtaskInput').value = ''; renderSubtaskEditor(); $('subtaskInput').focus();
 }
 function removeSubtaskRow(idx){ draftSubtasks.splice(idx, 1); renderSubtaskEditor(); }
 function toggleSubtaskRow(idx, checked){ draftSubtasks[idx].done = checked; }
@@ -1183,16 +1322,10 @@ $('subtaskInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.
 
 function openTask(date = today(), t = null, defaultState = 'todo'){
   $('taskForm').reset();
-  $('taskId').value = t?.id || '';
-  $('taskName').value = t?.name || '';
-  $('taskDesc').value = t?.desc || '';
-  $('taskCategory').value = t?.category || '💼 Công việc';
-  $('taskDate').value = t?.date || date;
-  $('taskPrio').value = t?.priority || 'medium';
-  $('taskStart').value = t?.start || '';
-  $('taskEnd').value = t?.end || '';
-  $('taskState').value = t?.state || defaultState;
-  $('taskRepeat').value = t?.repeat || 'none';
+  $('taskId').value = t?.id || ''; $('taskName').value = t?.name || ''; $('taskDesc').value = t?.desc || '';
+  $('taskCategory').value = t?.category || '💼 Công việc'; $('taskDate').value = t?.date || date;
+  $('taskPrio').value = t?.priority || 'medium'; $('taskStart').value = t?.start || ''; $('taskEnd').value = t?.end || '';
+  $('taskState').value = t?.state || defaultState; $('taskRepeat').value = t?.repeat || 'none';
   draftSubtasks = Array.isArray(t?.subtasks) ? t.subtasks.map(s => ({ ...s })) : [];
   renderSubtaskEditor();
   $('taskModalTitle').textContent = t ? 'Chỉnh sửa công việc' : 'Thêm công việc mới';
@@ -1212,8 +1345,7 @@ function toggleSubtask(tid, sid, checked){
   const t = data.tasks.find(x => x.id === tid); if (!t || !Array.isArray(t.subtasks)) return;
   const s = t.subtasks.find(x => x.id === sid); if (!s) return;
   s.done = checked;
-  const allDone = t.subtasks.length > 0 && t.subtasks.every(x => x.done);
-  if (allDone && t.state !== 'done') {
+  if (t.subtasks.length > 0 && t.subtasks.every(x => x.done) && t.state !== 'done') {
     t.state = 'done'; burstConfetti(); playChime(); toast('🎉 Xong tất cả các bước của: ' + t.name);
   } else if (!checked && t.state === 'done') {
     t.state = 'doing';
@@ -1226,23 +1358,16 @@ function moveTaskState(id, state){
   if (state === 'done') { burstConfetti(); toast('🎉 Đã hoàn thành: ' + t.name); }
   save();
 }
-function cycleState(id){
-  const t = data.tasks.find(x => x.id === id); if (!t) return;
-  moveTaskState(id, nextStateMap[t.state] || 'todo');
-}
+function cycleState(id){ const t = data.tasks.find(x => x.id === id); if (t) moveTaskState(id, nextStateMap[t.state] || 'todo'); }
 function deleteTask(id){
-  const idx = data.tasks.findIndex(t => t.id === id);
-  if (idx < 0) return;
-  lastDeleted = { type:'task', item: data.tasks[idx] };
-  data.tasks.splice(idx, 1);
-  save();
-  toast('Đã xóa công việc', true);
+  const idx = data.tasks.findIndex(t => t.id === id); if (idx < 0) return;
+  lastDeleted = { type:'task', item: data.tasks[idx] }; data.tasks.splice(idx, 1); save(); toast('Đã xóa công việc', true);
 }
 function rescheduleOverdue(){
   let count = 0;
   data.tasks.forEach(t => { if (isOverdue(t) && t.date < today()) { t.date = today(); count++; } });
   if (count) { save(); toast(`Đã dời ${count} công việc quá hạn về hôm nay`); }
-  else toast('Các việc quá hạn đều thuộc ngày hôm nay (đã qua giờ kết thúc)');
+  else toast('Các việc quá hạn đều thuộc ngày hôm nay');
 }
 function selectDate(d){ selectedDate = d; renderCalendar(); }
 
@@ -1256,17 +1381,14 @@ document.addEventListener('keydown', e => {
 
 $('quickAddForm').addEventListener('submit', e => {
   e.preventDefault();
-  const name = $('quickInput').value.trim();
-  if (!name) return;
+  const name = $('quickInput').value.trim(); if (!name) return;
   const maxOrder = data.tasks.reduce((m, x) => Math.max(m, x.order || 0), 0);
   data.tasks.push({
     id: uid(), name, desc:'', category:$('quickCat').value, date:today(),
     priority:$('quickPrio').value, start:'', end:'', state:'todo', repeat:'none',
     subtasks:[], order:maxOrder + 1000, created:Date.now()
   });
-  $('quickInput').value = '';
-  save();
-  toast('⚡ Đã thêm nhanh công việc hôm nay');
+  $('quickInput').value = ''; save(); toast('⚡ Đã thêm nhanh công việc hôm nay');
 });
 
 $('taskForm').addEventListener('submit', e => {
@@ -1275,23 +1397,13 @@ $('taskForm').addEventListener('submit', e => {
   const id = $('taskId').value, old = data.tasks.find(t => t.id === id);
   const maxOrder = data.tasks.reduce((m, x) => Math.max(m, x.order || 0), 0);
   const t = {
-    id: id || uid(),
-    name: $('taskName').value.trim(),
-    desc: $('taskDesc').value,
-    category: $('taskCategory').value,
-    subtasks: draftSubtasks.filter(s => s.text.trim()).map(s => ({ ...s, text: s.text.trim() })),
-    date: $('taskDate').value,
-    priority: $('taskPrio').value,
-    start: $('taskStart').value,
-    end: $('taskEnd').value,
-    state: $('taskState').value,
-    repeat: $('taskRepeat').value,
-    order: old?.order ?? (maxOrder + 1000),
-    created: old?.created || Date.now()
+    id: id || uid(), name:$('taskName').value.trim(), desc:$('taskDesc').value,
+    category:$('taskCategory').value, subtasks:draftSubtasks.filter(s => s.text.trim()).map(s => ({ ...s, text:s.text.trim() })),
+    date:$('taskDate').value, priority:$('taskPrio').value, start:$('taskStart').value, end:$('taskEnd').value,
+    state:$('taskState').value, repeat:$('taskRepeat').value, order:old?.order ?? (maxOrder + 1000), created:old?.created || Date.now()
   };
   if (t.end && t.start && t.end < t.start) { toast('Giờ kết thúc cần sau giờ bắt đầu'); return; }
   if (old) Object.assign(old, t); else data.tasks.push(t);
-
   if (!old && t.repeat !== 'none') {
     const [y,m,d] = t.date.split('-').map(Number);
     for (let i = 1; i <= 11; i++) {
@@ -1302,60 +1414,180 @@ $('taskForm').addEventListener('submit', e => {
       data.tasks.push({ ...t, id:uid(), date:fmtLocalISO(dt), state:'todo', subtasks:t.subtasks.map(s=>({...s,id:uid(),done:false})), order:t.order + i * 1000, created:Date.now() });
     }
   }
-  closeModal('taskModal');
-  save();
-  toast(old ? 'Đã cập nhật công việc' : 'Đã thêm công việc mới');
+  closeModal('taskModal'); save(); toast(old ? 'Đã cập nhật công việc' : 'Đã thêm công việc mới');
 });
 
 function openNote(n = null){
   $('noteForm').reset();
-  $('noteId').value = n?.id || '';
-  $('noteTitle').value = n?.title || '';
-  $('noteBody').value = n?.body || '';
-  $('noteCategory').value = n?.category || 'Cá nhân';
+  $('noteId').value = n?.id || ''; $('noteTitle').value = n?.title || ''; $('noteBody').value = n?.body || ''; $('noteCategory').value = n?.category || 'Cá nhân';
   $('noteModalTitle').textContent = n ? 'Chỉnh sửa ghi chú' : 'Tạo ghi chú';
-  $('noteModal').classList.add('show');
-  setTimeout(() => $('noteTitle').focus(), 40);
+  $('noteModal').classList.add('show'); setTimeout(() => $('noteTitle').focus(), 40);
 }
 function editNote(id){ const n = data.notes.find(x => x.id === id); if (n) openNote(n); }
 function togglePinNote(id){ const n = data.notes.find(x => x.id === id); if (!n) return; n.pinned = !n.pinned; save(); }
 function deleteNote(id){
-  const idx = data.notes.findIndex(n => n.id === id);
-  if (idx < 0) return;
-  lastDeleted = { type:'note', item: data.notes[idx] };
-  data.notes.splice(idx, 1);
-  save();
-  toast('Đã xóa ghi chú', true);
+  const idx = data.notes.findIndex(n => n.id === id); if (idx < 0) return;
+  lastDeleted = { type:'note', item: data.notes[idx] }; data.notes.splice(idx, 1); save(); toast('Đã xóa ghi chú', true);
 }
-
 $('noteForm').addEventListener('submit', e => {
   e.preventDefault();
   const id = $('noteId').value, old = data.notes.find(n => n.id === id);
   const n = { id: id || uid(), title:$('noteTitle').value.trim(), body:$('noteBody').value, category:$('noteCategory').value, pinned: old?.pinned || false, updated:Date.now() };
   if (old) Object.assign(old, n); else data.notes.push(n);
-  closeModal('noteModal');
-  save();
-  toast('Đã lưu ghi chú');
+  closeModal('noteModal'); save(); toast('Đã lưu ghi chú');
 });
 
-function playChime(){
-  if (data.settings.sound === 'off') return;
+// Shared AudioContext + 5 Chimes + Ambient Sound Synthesizer
+let audioCtx = null;
+function getAudioCtx(){
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return null;
+  if (!audioCtx) audioCtx = new Ctx();
+  if (audioCtx.state === 'suspended') audioCtx.resume().catch(()=>{});
+  return audioCtx;
+}
+
+function playTone(ctx, freq, startOffset, dur, vol = 0.14, type = 'sine'){
+  const osc = ctx.createOscillator(), gain = ctx.createGain();
+  osc.type = type; osc.frequency.value = freq;
+  const t0 = ctx.currentTime + startOffset;
+  gain.gain.setValueAtTime(0.0001, t0);
+  gain.gain.exponentialRampToValueAtTime(vol, t0 + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  osc.connect(gain); gain.connect(ctx.destination);
+  osc.start(t0); osc.stop(t0 + dur + 0.02);
+}
+
+function playChime(isTest = false){
+  const mode = data.settings.sound || 'chime';
+  if (mode === 'off') {
+    if (isTest) toast('Tiếng chuông đang tắt — hãy chọn 1 kiểu chuông khác');
+    return;
+  }
   try {
-    const Ctx = window.AudioContext || window.webkitAudioContext;
-    if (!Ctx) return;
-    const ctx = new Ctx();
-    [523.25, 659.25, 783.99].forEach((freq, idx) => {
-      const osc = ctx.createOscillator(), gain = ctx.createGain();
-      osc.type = 'sine'; osc.frequency.value = freq;
-      const t0 = ctx.currentTime + idx * 0.14;
-      gain.gain.setValueAtTime(0.001, t0);
-      gain.gain.exponentialRampToValueAtTime(0.14, t0 + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.35);
-      osc.connect(gain); gain.connect(ctx.destination);
-      osc.start(t0); osc.stop(t0 + 0.36);
-    });
+    const ctx = getAudioCtx(); if (!ctx) return;
+    if (mode === 'chime') {
+      [523.25, 659.25, 783.99].forEach((f, i) => playTone(ctx, f, i * 0.14, 0.42, 0.14, 'sine'));
+    } else if (mode === 'bell') {
+      playTone(ctx, 440, 0, 1.15, 0.16, 'sine');
+      playTone(ctx, 880, 0, 0.85, 0.07, 'sine');
+      playTone(ctx, 1318.5, 0, 0.55, 0.04, 'sine');
+      playTone(ctx, 554.37, 0.35, 1.0, 0.13, 'sine');
+    } else if (mode === 'marimba') {
+      [587.33, 739.99, 880, 1174.66].forEach((f, i) => playTone(ctx, f, i * 0.09, 0.28, 0.15, 'triangle'));
+    } else if (mode === 'zen') {
+      playTone(ctx, 220, 0, 1.8, 0.17, 'sine');
+      playTone(ctx, 221.5, 0, 1.8, 0.12, 'sine');
+      playTone(ctx, 440, 0.05, 1.3, 0.05, 'sine');
+    } else if (mode === 'digital') {
+      [0, 0.18, 0.55, 0.73].forEach((t, i) => playTone(ctx, i % 2 === 0 ? 880 : 1046.5, t, 0.14, 0.11, 'triangle'));
+    }
   } catch {}
 }
+
+// Ambient Noise Generator
+let ambState = { playing:false, src:null, lfo:null, gain:null };
+function stopAmbient(){
+  try { ambState.src?.stop(); } catch {}
+  try { ambState.lfo?.stop(); } catch {}
+  try { ambState.src?.disconnect(); ambState.gain?.disconnect(); } catch {}
+  ambState = { playing:false, src:null, lfo:null, gain:null };
+  $('ambientToggleBtn').textContent = '▶ Bật âm nền';
+  $('ambientToggleBtn').classList.remove('primary');
+}
+
+function startAmbient(type){
+  stopAmbient();
+  if (!type || type === 'off') return;
+  try {
+    const ctx = getAudioCtx(); if (!ctx) return;
+    const len = ctx.sampleRate * 4;
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const ch = buf.getChannelData(0);
+
+    if (type === 'white') {
+      for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * 0.45;
+    } else if (type === 'brown') {
+      let last = 0;
+      for (let i = 0; i < len; i++) {
+        const w = Math.random() * 2 - 1;
+        last = (last + 0.02 * w) / 1.02;
+        ch[i] = last * 3.2;
+      }
+    } else {
+      // Pink-like noise for rain / cafe
+      let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+      for (let i = 0; i < len; i++) {
+        const w = Math.random() * 2 - 1;
+        b0 = 0.99886*b0 + w*0.0555179; b1 = 0.99332*b1 + w*0.0750759; b2 = 0.96900*b2 + w*0.1538520;
+        b3 = 0.86650*b3 + w*0.3104856; b4 = 0.55000*b4 + w*0.5329522; b5 = -0.7616*b5 - w*0.0168980;
+        let sample = (b0+b1+b2+b3+b4+b5+b6 + w*0.5362) * 0.11;
+        b6 = w * 0.115926;
+        if (type === 'rain' && Math.random() < 0.0015) sample += (Math.random() * 2 - 1) * 0.25;
+        ch[i] = sample;
+      }
+    }
+
+    const src = ctx.createBufferSource();
+    src.buffer = buf; src.loop = true;
+
+    const filter = ctx.createBiquadFilter();
+    if (type === 'white') { filter.type = 'lowpass'; filter.frequency.value = 3800; }
+    else if (type === 'brown') { filter.type = 'lowpass'; filter.frequency.value = 850; }
+    else if (type === 'rain') { filter.type = 'bandpass'; filter.frequency.value = 1350; filter.Q.value = 0.55; }
+    else { filter.type = 'bandpass'; filter.frequency.value = 620; filter.Q.value = 0.7; }
+
+    const gain = ctx.createGain();
+    const vol = (Number($('ambientVolume').value) || 45) / 100;
+    gain.gain.value = vol * 0.42;
+
+    src.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+    src.start();
+
+    let lfo = null;
+    if (type === 'rain' || type === 'cafe') {
+      lfo = ctx.createOscillator();
+      const lfoGain = ctx.createGain();
+      lfo.frequency.value = type === 'rain' ? 0.18 : 0.11;
+      lfoGain.gain.value = vol * 0.08;
+      lfo.connect(lfoGain); lfoGain.connect(gain.gain);
+      lfo.start();
+    }
+
+    ambState = { playing:true, src, lfo, gain };
+    $('ambientToggleBtn').textContent = '⏹ Tắt âm nền';
+    $('ambientToggleBtn').classList.add('primary');
+  } catch {}
+}
+
+function updateAmbientButtons(){
+  const cur = data.settings.ambientType || 'rain';
+  document.querySelectorAll('#ambientGrid .ambbtn').forEach(b => b.classList.toggle('active', b.dataset.amb === cur));
+  $('ambientVolume').value = String(data.settings.ambientVol ?? 45);
+}
+document.querySelectorAll('#ambientGrid .ambbtn').forEach(b => {
+  b.onclick = () => {
+    data.settings.ambientType = b.dataset.amb;
+    updateAmbientButtons();
+    save({ sync:false });
+    if (b.dataset.amb === 'off') stopAmbient();
+    else startAmbient(b.dataset.amb);
+  };
+});
+$('ambientToggleBtn').onclick = () => {
+  if (ambState.playing) stopAmbient();
+  else {
+    const t = (!data.settings.ambientType || data.settings.ambientType === 'off') ? 'rain' : data.settings.ambientType;
+    data.settings.ambientType = t; updateAmbientButtons(); startAmbient(t);
+  }
+};
+$('ambientVolume').oninput = () => {
+  const v = Number($('ambientVolume').value);
+  data.settings.ambientVol = v;
+  if (ambState.gain) ambState.gain.gain.value = (v / 100) * 0.42;
+};
+$('ambientVolume').onchange = () => save({ sync:false });
+updateAmbientButtons();
 
 async function showSysNotification(title, body, tag){
   if ('Notification' in window && Notification.permission === 'granted') {
@@ -1370,7 +1602,7 @@ async function showSysNotification(title, body, tag){
 }
 
 function checkReminders(){
-  if (lastKnownDate !== today()) { lastKnownDate = today(); reminded = loadReminded(); renderAll(); }
+  if (lastKnownDate !== today()) { lastKnownDate = today(); selectedCheckinDate = today(); reminded = loadReminded(); renderAll(); }
   const now = new Date(), date = today(), lead = Number(data.settings?.lead ?? 10);
   data.tasks.filter(t => t.date === date && t.start && t.state !== 'done').forEach(t => {
     const [h,m] = t.start.split(':').map(Number);
@@ -1385,6 +1617,7 @@ function checkReminders(){
 }
 setInterval(checkReminders, 15000);
 
+// Pomodoro
 let pomo = { mode:'work', running:false, remaining:(data.settings.pomoWork ?? 25) * 60, timer:null };
 function getPomoDuration(mode){
   if (mode === 'short') return Math.max(1, Number(data.settings.pomoShort ?? 5)) * 60;
@@ -1414,7 +1647,9 @@ $('pomoStartBtn').onclick = () => {
   pomo.timer = setInterval(() => {
     pomo.remaining--;
     if (pomo.remaining <= 0) {
-      clearInterval(pomo.timer); pomo.running = false; pomo.remaining = 0; updatePomoDisplay(); playChime();
+      clearInterval(pomo.timer); pomo.running = false; pomo.remaining = 0; updatePomoDisplay();
+      if ($('ambientAutoStop').checked && ambState.playing) stopAmbient();
+      playChime();
       const mins = Math.round(getPomoDuration(pomo.mode) / 60);
       if (pomo.mode === 'work') {
         const cur = data.pomodoroLog[today()] || { count:0, minutes:0 };
@@ -1474,7 +1709,7 @@ document.querySelectorAll('[data-page]').forEach(b => b.onclick = () => goto(b.d
 document.querySelectorAll('[data-goto]').forEach(b => b.onclick = () => goto(b.dataset.goto));
 $('addTaskBtn').onclick = () => openTask();
 $('addForDate').onclick = () => openTask(selectedDate);
-$('todayBtn').onclick = () => { selectedDate = today(); calendarDate = new Date(); goto('dashboard'); renderAll(); };
+$('todayBtn').onclick = () => { selectedDate = today(); selectedCheckinDate = today(); calendarDate = new Date(); goto('dashboard'); renderAll(); };
 $('timeline24Toggle').onclick = () => { data.settings.show24h = !data.settings.show24h; save(); };
 $('taskSearch').oninput = renderTasks;
 $('taskCategoryFilter').onchange = renderTasks;
@@ -1494,10 +1729,11 @@ $('notifyPermission').onclick = async () => {
   toast(p === 'granted' ? 'Đã bật thông báo trình duyệt' : 'Chưa được cấp quyền thông báo');
 };
 $('reminderLead').value = String(data.settings.lead ?? 10);
-$('reminderSound').value = data.settings.sound ?? 'on';
+$('reminderSound').value = data.settings.sound || 'chime';
 renderNotifyState();
+$('reminderSound').onchange = () => { data.settings.sound = $('reminderSound').value; save(); playChime(true); };
 $('saveReminder').onclick = () => { data.settings.lead = Number($('reminderLead').value); data.settings.sound = $('reminderSound').value; save(); toast('Đã lưu cài đặt nhắc nhở'); };
-$('testSoundBtn').onclick = () => { playChime(); toast('Đã phát âm thanh thử'); };
+$('testSoundBtn').onclick = () => { data.settings.sound = $('reminderSound').value; playChime(true); };
 
 function download(name, content, type = 'application/json'){
   const a = document.createElement('a'), url = URL.createObjectURL(new Blob([content], { type }));
@@ -1515,9 +1751,9 @@ $('importFile').onchange = async e => {
     const obj = JSON.parse(await f.text());
     if (!Array.isArray(obj.tasks) || !Array.isArray(obj.notes)) throw Error();
     if (confirm('Nhập bản sao sẽ thay thế dữ liệu hiện tại. Tiếp tục?')) {
-      data = normalizeData(obj); ensureOrders(); applyTheme();
+      data = normalizeData(obj); ensureOrders(); applyTheme(); updateAmbientButtons();
       $('reminderLead').value = String(data.settings.lead ?? 10);
-      $('reminderSound').value = data.settings.sound ?? 'on';
+      $('reminderSound').value = data.settings.sound || 'chime';
       save(); toast('Đã nhập dữ liệu thành công');
     }
   } catch { toast('Tệp sao lưu không hợp lệ'); }
@@ -1526,7 +1762,7 @@ $('importFile').onchange = async e => {
 $('clearData').onclick = () => {
   if (confirm('Xóa vĩnh viễn toàn bộ công việc và ghi chú trên trình duyệt này?')) {
     localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(PENDING_KEY);
-    data = normalizeData({}); applyTheme(); save({ sync:false }); toast('Đã xóa dữ liệu');
+    data = normalizeData({}); applyTheme(); updateAmbientButtons(); save({ sync:false }); toast('Đã xóa dữ liệu');
   }
 };
 
@@ -1601,16 +1837,19 @@ async function pullFromCloud(autoCheck = false){
     if (autoCheck) {
       if (cloudTime > localTime + 2000) {
         if (hasPending && !confirm('Cloud có dữ liệu mới hơn, nhưng thiết bị này cũng có thay đổi chưa đồng bộ. Tải bản từ Cloud về?')) return;
-        data = normalizeData(rows[0].payload); ensureOrders(); applyTheme(); save({ sync:false });
+        data = normalizeData(rows[0].payload); ensureOrders(); applyTheme(); updateAmbientButtons();
+        $('reminderLead').value = String(data.settings.lead ?? 10);
+        $('reminderSound').value = data.settings.sound || 'chime';
+        save({ sync:false });
         $('cloudStatus').textContent = '✓ Tự động cập nhật từ cloud lúc ' + new Date().toLocaleTimeString('vi-VN');
         toast('☁️ Đã cập nhật dữ liệu mới từ cloud');
       } else if (hasPending) await pushToCloud(true);
       return;
     }
     if (!confirm('Tải dữ liệu cloud về sẽ thay thế dữ liệu trên thiết bị này. Tiếp tục?')) return;
-    data = normalizeData(rows[0].payload); ensureOrders(); applyTheme();
+    data = normalizeData(rows[0].payload); ensureOrders(); applyTheme(); updateAmbientButtons();
     $('reminderLead').value = String(data.settings.lead ?? 10);
-    $('reminderSound').value = data.settings.sound ?? 'on';
+    $('reminderSound').value = data.settings.sound || 'chime';
     localStorage.removeItem(PENDING_KEY); save({ sync:false });
     $('cloudStatus').textContent = '✓ Đã tải dữ liệu cloud về lúc ' + new Date().toLocaleTimeString('vi-VN');
     toast('Đã tải dữ liệu cloud');
@@ -1652,3 +1891,4 @@ if (cloudConfig().autoSync) pullFromCloud(true);
 </script>
 </body>
 </html>
+```
